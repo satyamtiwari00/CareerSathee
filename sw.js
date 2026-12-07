@@ -1,11 +1,12 @@
 /* Change this name to make every phone throw away its saved copy and download the app again. */
-const CACHE = 'career-saathi-journey-v4';
+const CACHE = 'career-saathi-roadmap-v5';
 
 const FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
   'mentor.js',
+  'roadmap.js',
   'mentor.css',
   'brand/mark.webp',
   'fonts/bricolage-grotesque-latin-500-normal.woff2',
