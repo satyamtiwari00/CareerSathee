@@ -285,13 +285,53 @@ function createHandler(options = {}) {
       }
       return sendError(res, 502, 'upstream_unreachable', 'Could not reach the AI service. Please try again.');
     }
+if (!upstream.ok) {
+  clearTimeout(timer);
+  finished = true;
 
-    if (!upstream.ok) {
-      clearTimeout(timer); finished = true;
-      try { await upstream.body?.cancel(); } catch (e) {}
-      const s = upstream.status;
-      // Log the status only, never the key, the request or the student's text.
-      console.error('[mentor] upstream status', s);
+  const s = upstream.status;
+  let errorInfo = {};
+
+  try {
+    const raw = await upstream.text();
+    const parsed = JSON.parse(raw);
+    const err = parsed?.error || parsed;
+
+    errorInfo = {
+      message: String(err?.message || '').slice(0, 300),
+      type: String(err?.type || '').slice(0, 100),
+      code: String(err?.code || '').slice(0, 100),
+      param: String(err?.param || '').slice(0, 100)
+    };
+  } catch (e) {
+    errorInfo = { message: 'Could not parse provider error response' };
+  }
+
+  console.error('[mentor] NVIDIA API error:', {
+    status: s,
+    ...errorInfo
+  });
+
+  if (s === 429) {
+    return sendError(res, 429, 'busy',
+      'The Mentor is busy right now. Please try again in a minute.',
+      { 'Retry-After': '20' });
+  }
+
+  if (s === 401 || s === 403) {
+    return sendError(res, 502, 'server_misconfigured',
+      'The Mentor is not set up correctly on this server. Please tell the site owner.');
+  }
+
+  if (s === 404 || s === 400 || s === 422) {
+    return sendError(res, 502, 'model_unavailable',
+      'The AI model is not available. Please tell the site owner.');
+  }
+
+  return sendError(res, 502, 'upstream_error',
+    'The AI service had a problem. Please try again.');
+}
+    
       if (s === 429) return sendError(res, 429, 'busy', 'The Mentor is busy right now. Please try again in a minute.', { 'Retry-After': String(Math.min(120, parseInt(upstream.headers.get('retry-after'), 10) || 20)) });
       if (s === 401 || s === 403) return sendError(res, 502, 'server_misconfigured', 'The Mentor is not set up correctly on this server. Please tell the site owner.');
       if (s === 404 || s === 400 || s === 422) return sendError(res, 502, 'model_unavailable', 'The AI model is not available. Please tell the site owner.');
