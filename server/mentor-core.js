@@ -16,7 +16,7 @@ const { buildSystemPrompt, REPLY_LANGUAGE } = require('./mentor-prompt');
 
 const DEFAULTS = {
   baseUrl: 'https://integrate.api.nvidia.com/v1',
-  model: 'meta/llama-3.3-70b-instruct',
+  model: 'nvidia/nemotron-3.5-lightning-30b-a3b',
   maxTokens: 900,
   temperature: 0.4,
   timeoutMs: 45000,
@@ -264,6 +264,11 @@ function createHandler(options = {}) {
       temperature: cfg.temperature,
       stream: true
     };
+
+    // Request a direct answer from Nemotron Lightning.
+    if (cfg.model === 'nvidia/nemotron-3.5-lightning-30b-a3b') {
+      upstreamBody.chat_template_kwargs = { enable_thinking: false };
+    }
 
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), cfg.timeoutMs);
