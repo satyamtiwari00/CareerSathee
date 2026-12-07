@@ -17,7 +17,7 @@ const REPLY_LANGUAGE = {
   en: 'Reply in simple English, whichever language the student writes in.',
   hi: 'Reply in simple Hindi in Devanagari script, whichever language the student writes in. Keep common English terms such as JEE, NEET, CBSE and engineer as they are.',
   hinglish:
-    'Reply in Hinglish: Hindi written in Roman letters, mixed naturally with English, the way students text. Do not use Devanagari script.'
+    'Reply in natural, clear Hinglish: write Hindi only in Roman letters and use common English words where natural. Use short, conversational sentences and simple words. Do not use Devanagari, awkward literal translations, or overly formal expressions. Do not guess personal details.'
 };
 
 const LABELS = {

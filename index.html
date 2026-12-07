@@ -206,6 +206,18 @@ footer p{margin:0}
 .mt-fab{background:#153955!important;color:#fff!important}
 @media(max-width:560px){.logo{font-size:16px;gap:6px}.logo img{width:38px;height:38px}.top{gap:8px}.seg button{padding:0 9px}}
 
+
+.card-status{font-size:12px;color:var(--fg2);font-weight:500}
+.feedback{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.feedback h3{font-size:20px;line-height:1.3}.feedback>p,.next-step p{color:var(--fg2);margin:8px 0 0;line-height:1.55}
+.rating-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.rating{min-height:44px;padding:9px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--raised);color:var(--fg)}
+.rating[aria-pressed="true"]{background:#153955;border-color:#153955;color:#fff;font-weight:600}
+.rating-clear{border:0;background:transparent;color:var(--fg2);text-decoration:underline;padding:12px 0 0}
+.next-step{margin-top:14px;padding:14px;border-radius:10px;background:var(--raised)}
+.journey-summary{margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.journey-summary p{margin:0 0 12px;color:var(--fg2)}.journey-summary>div{display:flex;flex-wrap:wrap;gap:10px}.journey-summary span{padding:6px 10px;border-radius:8px;background:var(--raised);color:var(--fg2)}.journey-summary b{color:var(--fg);font-size:18px}
+
 </style>
 </head>
 <body>
@@ -297,7 +309,7 @@ const COST_L={'Free':{en:'Free',hi:'मुफ़्त'},'Under ₹100':{en:'Und
 const UI={
 en:{
   mine:'My list', heroTitle:'Try the work before you <span class="hl">choose</span> the career',
-  heroSub:'279 careers from the NCERT Career Cards, each with a short activity you can do at home. Enjoy it and the career goes on your list. Not for you, skip it.',
+  heroSub:'Explore 279 careers through short activities. Save what interests you, try a task, and reflect on how it felt.',
   browse:'Browse careers', random:'Pick a random one', another:'Another one',
   allTitle:'All careers', allSub:'Search by name, or filter by field, interest and the time you have.',
   search:'Search a career', allFields:'All fields', allTime:'Any time', allInterests:'All interests',
@@ -305,8 +317,9 @@ en:{
   showing:(n,t)=>`${n} of ${t} careers`, tryIt:'Try it today', tryShort:'Activity',
   steps:'Steps', youllHave:'You will end up with', like:'I enjoyed this', skip:'Not for me', liked:'On my list', skipped:'Skipped',
   fullCard:'Study path, exams, fees and colleges are on the original card', ncert:'NCERT Career Cards Part 2', page:'page',
-  copy:'Copy my list', copied:'Copied', emptyMine:'Nothing here yet. Open a career, do the activity and tap “I enjoyed this”.',
+  copy:'Copy my list', copied:'Copied', emptyMine:'Nothing here yet. Save a career or open one and rate its activity.',
   none:'No careers match. Try another word or clear the filters.', clear:'Clear filters', close:'Close', open:'Open',
+  save:'Save career', saved:'Saved', feedback:'How did this activity feel?', feedbackHelp:'Try the activity first, then choose the answer that fits. You can change it anytime.', enjoyed:'Enjoyed', okay:'Okay', boring:'Boring', hard:'Too hard', explored:'Explored', savedCount:'Saved careers', triedCount:'Activities rated', notRated:'Not rated yet', nextStep:'Try it again with one small improvement, then show or explain what you made to someone you trust.', nextTitle:'A next step', progress:'Steps completed', listIntro:'Saved careers and activities you have rated are kept on this device.', removed:'Remove rating',
   foot1:'Career names and page numbers come from the NCERT and UNICEF Career Cards Part 2 (2025). The activities are written for this site and are not part of NCERT. For salary, fees, exams and colleges, read the original card and official websites.',
   foot2:'Ask an adult before using anything sharp or hot. These activities are for exploring, not a prediction of what you should become.',
   pageShort:'NCERT p.', langLabel:'Language',
@@ -315,7 +328,7 @@ en:{
 },
 hi:{
   mine:'मेरी सूची', heroTitle:'करियर <span class="hl">चुनने</span> से पहले, उसका काम आज़माकर देखो',
-  heroSub:'NCERT करियर कार्ड्स के 279 करियर, हर एक के साथ घर पर करने लायक एक छोटी गतिविधि। मज़ा आए तो करियर अपनी सूची में रखो, वरना छोड़ दो।',
+  heroSub:'279 करियर को छोटी गतिविधियों से समझो। जो दिलचस्प लगे उसे सहेजो, काम आज़माओ और बताओ कैसा लगा।',
   browse:'करियर देखो', random:'कोई भी एक चुनो', another:'दूसरा दिखाओ',
   allTitle:'सभी करियर', allSub:'नाम से खोजो, या क्षेत्र, रुचि और अपने पास के समय से छाँटो।',
   search:'करियर खोजो', allFields:'सभी क्षेत्र', allTime:'कोई भी समय', allInterests:'सभी रुचियाँ',
@@ -323,8 +336,9 @@ hi:{
   showing:(n,t)=>`${t} में से ${n} करियर`, tryIt:'आज आज़माओ', tryShort:'गतिविधि',
   steps:'कैसे करें', youllHave:'आख़िर में तुम्हारे पास होगा', like:'मुझे मज़ा आया', skip:'मेरे लिए नहीं', liked:'मेरी सूची में', skipped:'छोड़ा',
   fullCard:'पढ़ाई का रास्ता, परीक्षा, फ़ीस और कॉलेज की जानकारी असली कार्ड में है', ncert:'NCERT करियर कार्ड्स भाग-2', page:'पृष्ठ',
-  copy:'मेरी सूची कॉपी करो', copied:'कॉपी हो गया', emptyMine:'अभी कुछ नहीं है। कोई करियर खोलो, गतिविधि करो और “मुझे मज़ा आया” दबाओ।',
+  copy:'मेरी सूची कॉपी करो', copied:'कॉपी हो गया', emptyMine:'अभी कुछ नहीं है। कोई करियर सहेजो या उसे खोलकर गतिविधि को रेट करो।',
   none:'कोई करियर नहीं मिला। दूसरा शब्द आज़माओ या फ़िल्टर हटाओ।', clear:'फ़िल्टर हटाओ', close:'बंद करो', open:'खोलो',
+  save:'करियर सहेजें', saved:'सहेजा गया', feedback:'यह गतिविधि कैसी लगी?', feedbackHelp:'पहले गतिविधि आज़माओ, फिर अपना अनुभव चुनो। बाद में बदल सकते हो।', enjoyed:'मज़ा आया', okay:'ठीक-ठाक', boring:'बोरिंग', hard:'बहुत कठिन', explored:'आज़माया', savedCount:'सहेजे करियर', triedCount:'रेट की गतिविधियाँ', notRated:'अभी रेटिंग नहीं', nextStep:'इसे एक छोटे सुधार के साथ फिर आज़माओ। फिर जो बनाया उसे किसी भरोसेमंद व्यक्ति को दिखाओ या समझाओ।', nextTitle:'अगला कदम', progress:'पूरे किए गए कदम', listIntro:'सहेजे हुए करियर और रेट की हुई गतिविधियाँ इसी डिवाइस पर रखी जाती हैं।', removed:'रेटिंग हटाओ',
   foot1:'करियर के नाम और पृष्ठ संख्या NCERT और UNICEF के करियर कार्ड्स भाग-2 (2025) से हैं। गतिविधियाँ इस साइट के लिए अलग से लिखी गई हैं, वे NCERT का हिस्सा नहीं हैं। वेतन, फ़ीस, परीक्षा और कॉलेज की जानकारी के लिए असली कार्ड और आधिकारिक वेबसाइट देखो।',
   foot2:'कुछ भी नुकीला या गरम इस्तेमाल करना हो तो पहले बड़ों से पूछ लो। ये गतिविधियाँ सिर्फ़ आज़माने के लिए हैं, यह नहीं बताती कि तुम्हें क्या बनना चाहिए।',
   pageShort:'NCERT पृ.', langLabel:'भाषा',
@@ -339,7 +353,9 @@ const store={
 };
 let lang=store.get('cs.lang',null);
 if(!LANGS.some(l=>l.code===lang)){lang=((navigator.language||'en').toLowerCase().startsWith('hi'))?'hi':'en'}
-let V=store.get('cs.v',{});          // id -> 'y' | 'n'
+let V=store.get('cs.v',{});          // Legacy saved/skipped choices remain intact.
+let R=store.get('cs.ratings',{});     // id -> enjoyed | okay | boring | hard
+let P=store.get('cs.progress',{});    // id -> completed step indexes
 const S={q:'',sec:'',tag:'',time:'',tab:'all',hide:false};
 let heroId=null, openId=null;
 
@@ -358,9 +374,15 @@ const ICON={
 
 /* ---------- pieces ---------- */
 function verdictBtns(id){
-  const v=V[id];
-  return `<button class="vbtn y" type="button" data-v="y" data-id="${id}" aria-pressed="${v==='y'}">${ICON.heart}${esc(v==='y'?T('liked'):T('like'))}</button>`+
-         `<button class="vbtn n" type="button" data-v="n" data-id="${id}" aria-pressed="${v==='n'}">${ICON.skip}${esc(v==='n'?T('skipped'):T('skip'))}</button>`;
+  const saved=V[id]==='y';
+  return `<button class="vbtn y" type="button" data-save="${id}" aria-pressed="${saved}">${ICON.heart}${esc(saved?T('saved'):T('save'))}</button>`;
+}
+function feedbackHTML(id){
+  const selected=R[id]||'';
+  const choices=['enjoyed','okay','boring','hard'];
+  return `<section class="feedback" aria-labelledby="feedback-title"><h3 id="feedback-title">${esc(T('feedback'))}</h3><p>${esc(T('feedbackHelp'))}</p>
+    <div class="rating-options" role="group" aria-label="${esc(T('feedback'))}">${choices.map(key=>`<button class="rating" type="button" data-rate="${key}" data-id="${id}" aria-pressed="${selected===key}">${esc(T(key))}</button>`).join('')}</div>
+    ${selected?`<button class="rating-clear" type="button" data-clear-rating="${id}">${esc(T('removed'))}</button><div class="next-step"><strong>${esc(T('nextTitle'))}</strong><p>${esc(T('nextStep'))}</p></div>`:''}</section>`;
 }
 function pageRef(c){return `${T('pageShort')} ${c.p}`}
 function metaPills(c){
@@ -369,12 +391,13 @@ function metaPills(c){
 }
 function sheetHTML(c,tag){
   const steps=L(c.t.steps);
+  const completed=Array.isArray(P[c.id])?P[c.id]:[];
   return `<div class="sheet"><span class="tab">${esc(T('tryIt'))}</span>
     <div class="sheet-head"><div><${tag}>${esc(L(c.t.title))}</${tag}></div></div>
     <p class="what"><span>${esc(L(c.n))}: ${esc(L(c.w))}</span></p>
-    <ul class="steps">${steps.map((s,i)=>`<li><label><input type="checkbox" aria-label="${i+1}"><span class="tx">${esc(s)}</span></label></li>`).join('')}</ul>
+    <ul class="steps">${steps.map((s,i)=>`<li><label><input type="checkbox" data-step-id="${c.id}" data-step-index="${i}" aria-label="${esc(T('steps'))} ${i+1}" ${completed.includes(i)?'checked':''}><span class="tx">${esc(s)}</span></label></li>`).join('')}</ul>
     <p class="res"><b>${esc(T('youllHave'))}:</b> <span>${esc(L(c.t.result))}</span></p>
-    <div class="meta">${metaPills(c)}</div></div>`;
+    <div class="meta">${metaPills(c)}<span class="pill progress-pill">${esc(T('progress'))}: ${completed.length}/${steps.length}</span></div></div>`;
 }
 
 function renderHero(){
@@ -390,7 +413,7 @@ function pickRandom(){
 }
 
 function matches(c){
-  if(S.tab==='mine'&&V[c.id]!=='y')return false;
+  if(S.tab==='mine'&&V[c.id]!=='y'&&!R[c.id])return false;
   if(S.hide&&V[c.id]==='n'&&S.tab!=='mine')return false;
   if(S.sec&&c.s!==S.sec)return false;
   if(S.tag&&!c.g.includes(S.tag))return false;
@@ -410,16 +433,20 @@ function cardHTML(c){
     <p class="c-what">${esc(L(c.w))}</p>
     <div class="c-try"><span class="lbl">${esc(T('tryIt'))}</span><span class="ttl">${esc(L(c.t.title))}</span>
       <div class="meta" style="margin:0"><span class="pill">${esc(L(TIME_L[c.t.time]))}</span><span class="pill">${esc(L(COST_L[c.t.cost]))}</span></div></div>
-    <div class="c-act">${verdictBtns(c.id)}</div></article>`;
+    <div class="card-status">${R[c.id]?`${esc(T('explored'))}: ${esc(T(R[c.id]))}`:esc(T('notRated'))}</div><div class="c-act">${verdictBtns(c.id)}</div></article>`;
 }
 function renderList(){
   const rows=DATA.filter(matches);
   $('#count').textContent=T('showing')(rows.length,DATA.length);
   let html='';
   if(!rows.length){
-    html=`<div class="empty"><p>${esc(S.tab==='mine'&&!Object.values(V).includes('y')?T('emptyMine'):T('none'))}</p>${S.tab==='mine'?'':`<button class="btn sm" type="button" id="clr">${esc(T('clear'))}</button>`}</div>`;
+    html=`<div class="empty"><p>${esc(S.tab==='mine'&&!Object.values(V).includes('y')&&!Object.keys(R).length?T('emptyMine'):T('none'))}</p>${S.tab==='mine'?'':`<button class="btn sm" type="button" id="clr">${esc(T('clear'))}</button>`}</div>`;
   }else{
     html=`<div class="grid">${rows.map(cardHTML).join('')}</div>`;
+  }
+  if(S.tab==='mine'){
+    const saved=DATA.filter(c=>V[c.id]==='y').length, tried=DATA.filter(c=>R[c.id]).length;
+    html=`<div class="journey-summary"><p>${esc(T('listIntro'))}</p><div><span><b>${saved}</b> ${esc(T('savedCount'))}</span><span><b>${tried}</b> ${esc(T('triedCount'))}</span></div></div>`+html;
   }
   if(S.tab==='mine'&&rows.length){
     html+=`<div class="cta" style="margin-top:24px"><button class="btn sm" id="copyL" type="button">${esc(T('copy'))}</button></div><textarea class="fb" id="fb" readonly hidden></textarea>`;
@@ -427,11 +454,11 @@ function renderList(){
   $('#list').innerHTML=html;
   const clr=$('#clr'); if(clr)clr.onclick=()=>{S.q=S.sec=S.tag=S.time='';$('#q').value='';syncControls();renderList()};
   const cp=$('#copyL'); if(cp)cp.onclick=copyList;
-  $('#mineN').textContent=Object.values(V).filter(x=>x==='y').length;
+  $('#mineN').textContent=DATA.filter(c=>V[c.id]==='y'||R[c.id]).length;
 }
 function copyList(){
-  const rows=DATA.filter(c=>V[c.id]==='y');
-  const txt=rows.map(c=>`${L(c.n)} (${other(c.n)}) - ${T('ncert')}, ${T('page')} ${c.p}\n  ${L(c.t.title)}`).join('\n');
+  const rows=DATA.filter(c=>V[c.id]==='y'||R[c.id]);
+  const txt=rows.map(c=>`${L(c.n)} (${other(c.n)}) - ${T('ncert')}, ${T('page')} ${c.p}\n  ${L(c.t.title)}${R[c.id]?` - ${T(R[c.id])}`:''}`).join('\n');
   const btn=$('#copyL');
   const fallback=()=>{const fb=$('#fb');fb.hidden=false;fb.value=txt;fb.focus();fb.select()};
   try{navigator.clipboard.writeText(txt).then(()=>{btn.textContent=T('copied');setTimeout(()=>btn.textContent=T('copy'),1600)},fallback)}catch(e){fallback()}
@@ -450,6 +477,7 @@ function renderDialog(){
     <div class="head"><span class="c-sec">${esc(L(SEC_L[c.s]))}</span>
       <h2 id="dlgT">${esc(L(c.n))}</h2><div class="c-alt">${esc(other(c.n))}</div></div>
     ${sheetHTML(c,'h3')}
+    ${feedbackHTML(c.id)}
     <div class="verdict" id="dv">${verdictBtns(c.id)}</div>
     <button class="btn mt-askbtn" type="button" data-mentor-career="${c.id}">${esc(T('mentorAbout'))}</button>
     <p class="src">${esc(T('fullCard'))}: <span class="mono" style="font-size:13px">${esc(T('ncert'))}, ${esc(T('page'))} ${c.p}</span></p></div>`;
@@ -461,22 +489,37 @@ $('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTa
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const o=e.target.closest('[data-open]'); if(o){openCareer(o.dataset.open);return}
-  const v=e.target.closest('.vbtn'); if(v){
-    const id=v.dataset.id, val=v.dataset.v;
-    const box=v.closest('#dv')?'#dv':v.closest('#list')?'#list':'';
-    if(V[id]===val)delete V[id]; else V[id]=val;
+  const save=e.target.closest('[data-save]');
+  if(save){
+    const id=save.dataset.save, inDialog=!!save.closest('#dv');
+    if(V[id]==='y')delete V[id]; else V[id]='y';
     store.set('cs.v',V); renderList();
     if(openId===id){const dv=$('#dv'); if(dv)dv.innerHTML=verdictBtns(id)}
-    /* The buttons were just rebuilt, so put keyboard focus back on the one that was pressed. */
-    const again=box&&$(`${box} .vbtn[data-id="${id}"][data-v="${val}"]`); if(again)again.focus({preventScroll:true});
+    const again=inDialog?$('#dv [data-save]'):document.querySelector(`#list [data-save="${id}"]`);
+    if(again)again.focus({preventScroll:true});
+    return;
   }
+  const rating=e.target.closest('[data-rate]');
+  if(rating){R[rating.dataset.id]=rating.dataset.rate;store.set('cs.ratings',R);renderList();renderDialog();const again=document.querySelector(`[data-rate="${rating.dataset.rate}"]`);if(again)again.focus({preventScroll:true});return}
+  const clear=e.target.closest('[data-clear-rating]');
+  if(clear){delete R[clear.dataset.clearRating];store.set('cs.ratings',R);renderList();renderDialog()}
+});
+document.addEventListener('change',e=>{
+  const step=e.target.closest('[data-step-id]'); if(!step)return;
+  const id=step.dataset.stepId,index=Number(step.dataset.stepIndex);
+  const completed=new Set(Array.isArray(P[id])?P[id]:[]);
+  if(step.checked)completed.add(index);else completed.delete(index);
+  if(completed.size)P[id]=Array.from(completed).sort((a,b)=>a-b);else delete P[id];
+  store.set('cs.progress',P);
+  document.querySelectorAll(`[data-step-id="${id}"]`).forEach(box=>{box.checked=completed.has(Number(box.dataset.stepIndex))});
+  document.querySelectorAll('.sheet').forEach(sheet=>{const box=sheet.querySelector(`[data-step-id="${id}"]`);if(box){const pill=sheet.querySelector('.progress-pill');if(pill)pill.textContent=`${T('progress')}: ${completed.size}/${byId[id].t.steps.en.length}`}});
 });
 $('#q').addEventListener('input',e=>{S.q=e.target.value.trim();renderList()});
 $('#selSec').addEventListener('change',e=>{S.sec=e.target.value;renderList()});
 $('#selTime').addEventListener('change',e=>{S.time=e.target.value;renderList()});
 $('#hide').addEventListener('change',e=>{S.hide=e.target.checked;renderList()});
 $('#rand').addEventListener('click',pickRandom);
-$('#goMine').addEventListener('click',()=>{S.tab='mine';syncControls();renderList();$('#browse').scrollIntoView()});
+$('#goMine').addEventListener('click',()=>{S.tab='mine';S.q=S.sec=S.tag=S.time='';$('#q').value='';syncControls();renderList();$('#browse').scrollIntoView()});
 
 /* ---------- chrome ---------- */
 function syncControls(){
