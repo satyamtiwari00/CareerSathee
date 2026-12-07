@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Career Saathi</title>
-<meta name="theme-color" content="#0b0d14">
+<meta name="theme-color" content="#153955">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -188,13 +188,31 @@ footer p{margin:0}
   .linkbtn span.t{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Career Saathi brand: navy, teal and warm orange from the supplied logo. */
+:root{--bg:#f4f8f9;--card:#fff;--raised:#e8f1f2;--line:rgba(21,57,85,.12);--line-strong:rgba(21,57,85,.27);--fg:#153955;--fg2:#415a69;--fg3:#526d7a;--accent:#f28a20;--on-accent:#172d3b;--accent-ink:#9b4b00;--shadow:0 2px 8px rgba(21,57,85,.05);--shadow-lg:0 18px 48px rgba(21,57,85,.11)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d202e;--card:#142d3d;--raised:#1c3949;--line:rgba(215,237,239,.13);--line-strong:rgba(215,237,239,.28);--fg:#f2f7f7;--fg2:#bfced4;--fg3:#a6bbc2;--accent:#ffae52;--on-accent:#172d3b;--accent-ink:#ffc47f}}
+:root[data-theme="dark"]{--bg:#0d202e;--card:#142d3d;--raised:#1c3949;--line:rgba(215,237,239,.13);--line-strong:rgba(215,237,239,.28);--fg:#f2f7f7;--fg2:#bfced4;--fg3:#a6bbc2;--accent:#ffae52;--on-accent:#172d3b;--accent-ink:#ffc47f}
+.top{height:76px;border-bottom:1px solid var(--line)}
+.logo{gap:10px;font-size:19px;white-space:nowrap}
+.logo img{width:44px;height:44px;border-radius:12px;object-fit:cover;display:block}
+.hl{background:linear-gradient(transparent 66%,rgba(242,138,32,.48) 66%,rgba(242,138,32,.48) 91%,transparent 91%)}
+.btn.primary{background:#153955;color:#fff;box-shadow:0 7px 18px rgba(21,57,85,.18)}
+.btn.primary:hover{background:#204f6c}
+.sheet{border-top:3px solid #119d9a}
+.sheet .tab{background:#dff5f2;color:#075e5c;font-weight:600}
+.card:hover{border-color:#119d9a;box-shadow:0 8px 24px rgba(21,57,85,.09)}
+.c-sec{color:var(--fg2)}
+.mt-fab{background:#153955!important;color:#fff!important}
+@media(max-width:560px){.logo{font-size:16px;gap:6px}.logo img{width:38px;height:38px}.top{gap:8px}.seg button{padding:0 9px}}
+
 </style>
 </head>
 <body>
 
 <div class="wrap">
   <header class="top">
-    <a class="logo" href="#top"><i aria-hidden="true"></i>Career Saathi</a>
+    <a class="logo" href="#top"><img src="brand/mark.webp" alt="" width="44" height="44"><span>Career Saathi</span></a>
     <div class="top-r">
       <button class="linkbtn" id="goMine" type="button"><span class="t" data-i="mine"></span><b id="mineN">0</b></button>
       <div class="seg" id="langSeg" role="group" aria-label="Language"></div>

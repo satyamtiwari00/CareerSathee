@@ -1,5 +1,5 @@
 /* Change this name to make every phone throw away its saved copy and download the app again. */
-const CACHE = 'career-saathi-v2';
+const CACHE = 'career-saathi-brand-v3';
 
 const FILES = [
   './',
@@ -7,6 +7,7 @@ const FILES = [
   'manifest.webmanifest',
   'mentor.js',
   'mentor.css',
+  'brand/mark.webp',
   'fonts/bricolage-grotesque-latin-500-normal.woff2',
   'fonts/bricolage-grotesque-latin-600-normal.woff2',
   'fonts/dm-sans-latin-400-normal.woff2',
