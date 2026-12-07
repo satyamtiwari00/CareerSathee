@@ -1,5 +1,5 @@
 /* Change this name to make every phone throw away its saved copy and download the app again. */
-const CACHE = 'career-saathi-roadmap-v5';
+const CACHE = 'career-saathi-roadmap-v6';
 
 const FILES = [
   './',

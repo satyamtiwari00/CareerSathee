@@ -62,12 +62,15 @@
   window.CS_ROADMAP = function (career, language) {
     if (!career || !guides[career.s]) return '';
     const l = language === 'hi' ? 'hi' : 'en', t = text[l], pick = o => o[l] || o.en;
+    const skillIdea = career.n.en === 'Graphic Designer'
+      ? (l === 'hi' ? 'टाइपोग्राफी, रंग, लेआउट और दृश्य संचार का अभ्यास करो। अलग-अलग उद्देश्य के लिए कुछ पोस्टर बनाकर भरोसेमंद लोगों से सुझाव लो।' : 'Practise typography, colour, layout and visual communication. Make posters for different purposes and ask trusted people for feedback.')
+      : guides[career.s][l];
     return `<details class="roadmap"><summary>${escape(t.title)}</summary><div class="roadmap-content">
       <p class="roadmap-intro">${escape(t.intro)}</p>
       <section><h3>${escape(t.what)}</h3><p>${escape(pick(career.w))}</p></section>
       <ol class="roadmap-stages">
         <li><strong>${escape(t.now)}</strong><p>${escape(pick(career.t.title))}. ${escape(pick(career.t.result))}</p></li>
-        <li><strong>${escape(t.build)}</strong><p>${escape(guides[career.s][l])}</p></li>
+        <li><strong>${escape(t.build)}</strong><p>${escape(skillIdea)}</p></li>
         <li><strong>${escape(t.routes)}</strong><p>${escape(t.routesText)}</p></li>
         <li><strong>${escape(t.verify)}</strong><p>${escape(t.verifyText)}</p></li>
       </ol>
