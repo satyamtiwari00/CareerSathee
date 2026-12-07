@@ -1,10 +1,12 @@
 /* Change this name to make every phone throw away its saved copy and download the app again. */
-const CACHE = 'career-saathi-v1';
+const CACHE = 'career-saathi-v2';
 
 const FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
+  'mentor.js',
+  'mentor.css',
   'fonts/bricolage-grotesque-latin-500-normal.woff2',
   'fonts/bricolage-grotesque-latin-600-normal.woff2',
   'fonts/dm-sans-latin-400-normal.woff2',
@@ -36,7 +38,10 @@ self.addEventListener('activate', event => {
    and refresh that copy in the background so the next visit is up to date. */
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  /* Never save or replay the AI Mentor's server calls: an old "not set up" answer must not stick. */
+  if (url.pathname.includes('/api/')) return;
 
   const isPage = request.mode === 'navigate';
   const saved = caches.open(CACHE).then(cache => cache.match(request, { ignoreSearch: isPage }));
