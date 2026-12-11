@@ -27,3 +27,5 @@
 .cs-trial-table td,.cs-trial-table th{padding:6px 8px;border-bottom:1px solid var(--line)}
 .cs-trials :focus-visible{outline:2px solid #3278a5;outline-offset:3px}
 @media(max-width:550px){.cs-trial-grid{grid-template-columns:minmax(0,1fr)}}
+.cs-trial-recommendation{margin:12px 0;padding:12px;border-left:3px solid #408c85;border-radius:8px;background:var(--raised);overflow-wrap:anywhere}
+.cs-trial-recommendation p{margin-top:4px;margin-bottom:0}
