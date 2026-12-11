@@ -19,6 +19,14 @@ It runs in any browser, installs on a phone like an app, and the career list wor
 - Use it on a phone or a computer, in light or dark mode.
 - **Ask the AI Mentor** (new): chat about careers, subjects after Class 10, skill roadmaps and home activities, in English, Hindi or Hinglish. See the next section.
 
+## दो काम आज़माओ
+
+खोज वाले हिस्से से पहले **दो काम आज़माओ** खोलें। एक ही स्कूल के पुस्तक मेले के लिए पोस्टर बनाकर देखें, और छात्रों के मतों से समय सुझाएँ। तुम्हारे फ़ैसलों से पोस्टर का नमूना और समिति के लिए लिखित सिफ़ारिश बनती है। फ़ैसलों पर तैयार किए हुए सुझाव मिलते हैं, योग्यता का कोई अंक नहीं। दोनों अनुभव साथ देखें और तय करें कि आगे किस तरह का एक और काम आज़माना है।
+
+खाता नहीं चाहिए। चुनाव और वैकल्पिक टिप्पणी सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं; ये सर्वर या एआई मेंटर को नहीं भेजे जाते। रिकॉर्ड हटाने से बाकी करियर सूची, गतिविधियाँ और बातचीत नहीं बदलतीं। ऐप कैश होने के बाद ये दोनों अभ्यास ऑफ़लाइन भी चलते हैं।
+
+ब्राउज़र जाँच: एक टर्मिनल में `python3 -m http.server 8802` चलाएँ। दूसरे में पायथन प्लेराइट और क्रोमियम उपलब्ध होने पर `python3 career-trials-browser-test.py` चलाएँ। पहले से उपलब्ध क्रोमियम की राह `CHROMIUM_PATH` से दे सकते हैं।
+
 ## AI Mentor
 
 A chat window (button at the bottom right, in the top section, and inside every career) where a student can ask in English, Hindi or Hinglish. It can:

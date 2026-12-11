@@ -6,6 +6,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="mentor.css">
+<link rel="stylesheet" href="career-trials.css">
 <!-- AI Mentor backend address. Leave empty when this page and the backend are on the same site (for example on Vercel).
      If the page is on GitHub Pages, put the backend address here, for example https://your-project.vercel.app -->
 <meta name="mentor-api" content="">
@@ -246,12 +247,34 @@ footer p{margin:0}
         <p class="sub" data-i="heroSub"></p>
         <div class="cta">
           <a class="btn primary" href="#browse" data-i="browse"></a>
+          <a class="btn" href="#kaam-aazmao" lang="hi">दो काम आज़माओ</a>
           <button class="btn" id="rand" type="button" data-i="random"></button>
           <button class="btn" id="heroMentor" type="button" data-mentor-open data-i="askMentor"></button>
         </div>
       </div>
       <div id="hero" aria-live="polite"></div>
     </div>
+
+    <section class="block cs-trials" id="kaam-aazmao" lang="hi" aria-labelledby="cs-trial-heading">
+      <p class="cs-trial-kicker">बिना खाते के, इसी पन्ने पर</p>
+      <h2 id="cs-trial-heading" tabindex="-1">दो काम करके देखो। फिर अपने अनुभव मिलाओ।</h2>
+      <p>एक ही स्कूल मेले की दो ज़िम्मेदारियाँ निभाओ। हर काम में दो फ़ैसले लो, अपने चुनाव पर सुझाव पाओ, फिर देखो किस तरह का काम तुम्हें ज़्यादा खींचता है।</p>
+      <div class="cs-trial-grid">
+        <article class="cs-trial-card">
+          <h3>ग्राफ़िक डिज़ाइन</h3>
+          <p>सोचो, पोस्टर देखकर किसी को सबसे पहले क्या पता चलना चाहिए।</p>
+          <button class="btn sm" type="button" data-trial-start="design">पोस्टर बनाकर देखो</button>
+        </article>
+        <article class="cs-trial-card">
+          <h3>डेटा विश्लेषण</h3>
+          <p>मतों की छोटी तालिका देखकर टीम को मेले का समय सुझाओ।</p>
+          <button class="btn sm" type="button" data-trial-start="data">मतों से सुझाव बनाओ</button>
+        </article>
+      </div>
+      <div class="cs-trial-panel" hidden></div>
+      <div class="cs-trial-compare"></div>
+      <p class="cs-trial-status" role="status" aria-atomic="true"></p>
+    </section>
 
     <section class="block" id="browse">
       <div class="sec-head">
@@ -486,6 +509,7 @@ function renderDialog(){
     <div class="head"><span class="c-sec">${esc(L(SEC_L[c.s]))}</span>
       <h2 id="dlgT">${esc(L(c.n))}</h2><div class="c-alt">${esc(other(c.n))}</div></div>
     ${window.CS_ROADMAP ? window.CS_ROADMAP(c,lang) : ''}
+    ${['c024','c084'].includes(c.id)?`<a class="btn sm" lang="hi" href="#kaam-aazmao" data-trial-career="${c.id==='c024'?'design':'data'}">इसी काम की छोटी झलक आज़माओ</a>`:''}
     ${sheetHTML(c,'h3')}
     ${feedbackHTML(c.id)}
     <div class="verdict" id="dv">${verdictBtns(c.id)}</div>
@@ -574,5 +598,6 @@ window.CS={
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}
 </script>
 <script src="mentor.js" defer></script>
+<script src="career-trials.js" defer></script>
 </body>
 </html>
