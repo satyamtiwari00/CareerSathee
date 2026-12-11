@@ -1,5 +1,6 @@
 /* Change this name to make every phone throw away its saved copy and download the app again. */
-const CACHE = 'career-saathi-trials-v7';
+const CACHE_PREFIX = 'career-saathi-';
+const CACHE = CACHE_PREFIX + 'trials-v8';
 
 const FILES = [
   './',
@@ -33,7 +34,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(names => Promise.all(names.filter(name => name !== CACHE).map(name => caches.delete(name))))
+      .then(names => Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE).map(name => caches.delete(name))))
       .then(() => self.clients.claim())
   );
 });
