@@ -1,0 +1,29 @@
+.cs-trials{scroll-margin-top:24px;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,32px);background:var(--raised)}
+.cs-trials h2,.cs-trials h3,.cs-trials h4{margin:0 0 8px;line-height:1.45}
+.cs-trials p{margin:0 0 12px;color:var(--fg2);line-height:1.65;overflow-wrap:anywhere}
+.cs-trials .cs-trial-kicker{font-size:.86rem;font-weight:600;color:var(--fg)}
+.cs-trial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.cs-trial-card,.cs-trial-panel{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px}
+.cs-trial-panel{margin:16px 0}
+.cs-trial-compare{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.cs-trial-card .cs-trial-mood{font-weight:600;color:var(--fg)}
+.cs-trials fieldset{min-width:0;border:0;padding:0;margin:15px 0}
+.cs-trials legend,.cs-trial-panel form>label{font-weight:600;padding:0}
+.cs-trial-choice{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 4px;cursor:pointer}
+.cs-trial-choice input{margin:4px 0 0;flex:0 0 auto}
+.cs-trials textarea{display:block;box-sizing:border-box;width:100%;margin:5px 0 10px;padding:9px;border:1px solid var(--line);border-radius:8px;color:var(--fg);background:var(--raised);font:inherit;resize:vertical}
+.cs-trial-actions{display:flex;flex-wrap:wrap;gap:8px}
+.cs-trial-feedback{margin:12px 0;padding-inline-start:24px}
+.cs-trials .cs-trial-note{font-size:.88rem}
+.cs-trials .cs-trial-status{margin:8px 0 0;font-size:.87rem}
+.cs-trials .cs-trial-status:empty{display:none}
+.cs-trial-poster{display:grid;gap:8px;padding:16px;margin:0 0 14px;border-radius:10px;background:#f5ddd1;color:#21172a}
+.cs-trial-poster-head{font-size:1.55rem;order:-2}
+.cs-trial-poster[data-details=clear] .cs-trial-poster-details{font-weight:700;order:-1}
+.cs-trial-poster[data-details=small] .cs-trial-poster-details{font-size:.82rem}
+.cs-trial-poster[data-details=image] .cs-trial-poster-details{background:#84527d;color:#fff;padding:5px 8px;border-radius:5px}
+.cs-trial-table{width:100%;border-collapse:collapse;margin:0 0 16px;text-align:left}
+.cs-trial-table caption{text-align:left;font-weight:600;padding:5px 0}
+.cs-trial-table td,.cs-trial-table th{padding:6px 8px;border-bottom:1px solid var(--line)}
+.cs-trials :focus-visible{outline:2px solid #3278a5;outline-offset:3px}
+@media(max-width:550px){.cs-trial-grid{grid-template-columns:minmax(0,1fr)}}
