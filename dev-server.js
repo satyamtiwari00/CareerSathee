@@ -32,12 +32,13 @@ const TYPES = {
   '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml'
 };
 // Only these are served as static files. Server code, .env and tests are never reachable over HTTP.
-const STATIC_OK = new Set(['index.html', 'mentor.js', 'mentor.css', 'sw.js', 'manifest.webmanifest', 'roadmap.js', 'career-trials.js', 'career-trials.css', 'guidance.html', 'guidance-core.js', 'guidance.js', 'guidance.css', 'account.html', 'account.css', 'account.js']);
+const STATIC_OK = new Set(['index.html', 'mentor.js', 'mentor.css', 'sw.js', 'manifest.webmanifest', 'roadmap.js', 'career-trials.js', 'career-trials.css', 'guidance-core.js', 'guidance.js', 'guidance.css', 'account.html', 'account.css', 'account.js', 'landing.css', 'workspace.js', 'workspace.css']);
 
 function createServer(env) {
   if (env) Object.assign(process.env, env);
-  const { createHandler, createHealthHandler } = require('./server/mentor-core');
-  const chat = createHandler();
+  const { createHealthHandler } = require('./server/mentor-core');
+  const chat = require('./api/chat');
+  const workspace = require('./api/workspace');
   const health = createHealthHandler();
 
   return http.createServer((req, res) => {
@@ -59,6 +60,9 @@ function createServer(env) {
       req.on('end', () => { if (!res.writableEnded) { req.body = Buffer.concat(chunks); handle(req, res); } });
       return;
     }
+    if (['/workspace','/workspace/','/workspace.html'].includes(pathname)) return workspace(req, res, 'workspace');
+    if (pathname === '/guidance.html') return workspace(req, res, 'guidance');
+    if (pathname === '/api/workspace') return workspace(req, res);
     if (pathname === '/api/chat') return chat(req, res).catch(() => { try { res.statusCode = 500; res.end(); } catch (e) {} });
     if (pathname === '/api/health') return health(req, res);
 

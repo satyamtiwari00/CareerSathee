@@ -4,3 +4,5 @@
 node_modules/
 shots/
 __pycache__/
+
+/public-dist/
