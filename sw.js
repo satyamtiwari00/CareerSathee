@@ -1,6 +1,6 @@
 /* Change this name to make every phone throw away its saved copy and download the app again. */
 const CACHE_PREFIX = 'career-saathi-';
-const CACHE = CACHE_PREFIX + 'guidance-v9';
+const CACHE = CACHE_PREFIX + 'guidance-v10';
 
 const FILES = [
   './',
