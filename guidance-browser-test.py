@@ -16,6 +16,13 @@ with sync_playwright() as f:
     p.get_by_role("link",name="Compare two careers").click()
     expect(p.locator("#routes article")).to_have_count(2)
     assert p.evaluate("document.documentElement.scrollWidth === innerWidth")
+    checklist=p.locator("#application-checklist")
+    expect(checklist.get_by_role("heading",name="Before you apply")).to_be_visible()
+    expect(checklist.get_by_role("link",name="Bihar School Examination Board:",exact=False)).to_have_attribute("href","https://bihar.ofssbihar.net/Higher-Education/index.aspx")
+    checklist.get_by_text("After Class 12: check the course and college",exact=True).click()
+    expect(checklist.get_by_role("link",name="NTA: CUET-UG",exact=False)).to_be_visible()
+    expect(checklist.get_by_role("link",name="National Scholarship Portal",exact=False)).to_be_visible()
+    expect(checklist.get_by_role("link",name="Sarthak Gupta on YouTube",exact=False)).to_have_attribute("href","https://www.youtube.com/watch?v=fdUsFHoo398")
     p.locator("#first").select_option("data")
     assert not p.locator("#second").evaluate("(e) => e.validity.valid")
     p.locator("#second").select_option("electrical")
@@ -32,6 +39,7 @@ with sync_playwright() as f:
     expect(p.locator("#note")).to_contain_text("Data analysis / Electrician")
     p.locator("#language").click()
     expect(p.locator("html")).to_have_attribute("lang","hi")
+    expect(checklist.get_by_role("heading",name="आवेदन करने से पहले")).to_be_visible()
     expect(p.locator("#note")).to_contain_text("डेटा विश्लेषण / इलेक्ट्रीशियन")
     p.evaluate("navigator.serviceWorker.ready")
     expect(p.locator("#note")).to_be_visible()
@@ -45,7 +53,7 @@ with sync_playwright() as f:
     assert p.evaluate("!!localStorage.getItem('cs.v') && localStorage.getItem('cs.guidance.v1') === null")
     assert not [r for r in requests if r.method != "GET"], [r.url for r in requests if r.method != "GET"]
     p.goto(URL+"account.html")
-    expect(p.locator("#account-status")).to_contain_text("अभी चालू नहीं है")
+    expect(p.locator("#account-status")).to_contain_text("Google sign-in is not enabled yet")
     assert not [r for r in requests if "accounts.google.com" in r.url]
     assert not errors, errors
     c.close()
