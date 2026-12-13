@@ -4,38 +4,28 @@
 
 Career Saathi is a free web app for students in Classes 9 to 12. It lists 279 careers, and each one comes with a short hands-on activity you can do at home. If you enjoy the activity, add the career to your list. If not, skip it.
 
-It runs in any browser, installs on a phone like an app, and the career list works offline. Guest use does not require a login or an app store download. The new **AI Mentor** chat needs internet and a small backend (see below).
+The homepage describes the app. Select **Try Career Saathi** and use Google to sign in or create a session. A parent or guardian can sign in with their own account to explore with a student under 18. The workspace requires an internet connection to verify the session; the installed app can still open its public landing page offline.
 
-**Open the app:** https://careersathee.vercel.app/ (static mirror: https://satyamtiwari00.github.io/CareerSathee/)
+**Open the app:** https://careersathee.vercel.app/
 
-## What you can do in the app
+## Workspace
 
-- Browse 279 careers in 8 fields, from engineering and government services to technical trades.
-- Open a career to get one practical activity with 3 steps, the time it takes and the cost (free or under ₹100).
-- Use it in English or Hindi. Switch with the language buttons at the top. The choice is remembered on the device.
-- Mark each career "I enjoyed this" or "Not for me", then copy your own list.
-- Search by name, or filter by field, interest and time.
-- Pick a random career when you do not know where to start.
-- Use it on a phone or a computer, in light or dark mode.
-- **Ask the AI Mentor** (new): chat about careers, subjects after Class 10, skill roadmaps and home activities, in English, Hindi or Hinglish. See the next section.
+- **Overview:** a quiet starting view with a link to the career catalog.
+- **Career Options:** search all 279 existing career cards, filter by field or interest, save options and open their NCERT references. The Marine Engineer card links to IMU for the distinction between Marine Engineering, Nautical Science and Naval Architecture.
+- **AI Mentor:** open a separate chat view or start a conversation from a career card.
+- **Career Workshop:** try the English design and data sample tasks in one place, or open the decision plan to reflect on two career pathways and download a next-step note.
 
-## दो काम आज़माओ
+Saved careers, workshop choices and task progress remain in this browser and are not synced to Google. Treat the same browser as a shared device if other people can access it. See [Account setup](ACCOUNT_SETUP.md) for production configuration.
 
-खोज वाले हिस्से से पहले **दो काम आज़माओ** खोलें। एक ही स्कूल के पुस्तक मेले के लिए पोस्टर बनाकर देखें, और छात्रों के मतों से समय सुझाएँ। तुम्हारे फ़ैसलों से पोस्टर का नमूना और समिति के लिए लिखित सिफ़ारिश बनती है। फ़ैसलों पर तैयार किए हुए सुझाव मिलते हैं, योग्यता का कोई अंक नहीं। दोनों अनुभव साथ देखें और तय करें कि आगे किस तरह का एक और काम आज़माना है।
+## Tests
 
-खाता नहीं चाहिए। चुनाव और वैकल्पिक टिप्पणी सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं; ये सर्वर या एआई मेंटर को नहीं भेजे जाते। रिकॉर्ड हटाने से बाकी करियर सूची, गतिविधियाँ और बातचीत नहीं बदलतीं। ऐप कैश होने के बाद ये दोनों अभ्यास ऑफ़लाइन भी चलते हैं।
+Run `npm test` for backend checks. For the current browser smoke test, start the dev server on port 8886 with the documented local fixture and run `tests/workspace-browser.py` with Python Playwright and Chromium. The older root-level browser scripts were written for the public, offline catalog and do not describe the current sign-in flow.
 
-ब्राउज़र जाँच: एक टर्मिनल में `python3 -m http.server 8802` चलाएँ। दूसरे में पायथन प्लेराइट और क्रोमियम उपलब्ध होने पर `python3 career-trials-browser-test.py` चलाएँ। पहले से उपलब्ध क्रोमियम की राह `CHROMIUM_PATH` से दे सकते हैं।
-
-## Career Decision Workshop
-
-Open **Compare two careers** on the home page, or follow the next-step link after a design or data mission. Compare illustrated Indian routes, reflect without a career-fit score, and save a seven-day next step and a shareable discussion note. The English/Hindi workshop works offline after the app is cached. Choices are stored in this browser, never sent to the AI Mentor, and can be cleared independently.
-
-See the [India-first product and pricing plan](docs/india-guidance-and-pricing.md) for sources and the proposed ₹49 non-renewing pass. There is no live checkout in this release.
+See the [India-first product and pricing plan](docs/india-guidance-and-pricing.md) for background. There is no live checkout.
 
 ## AI Mentor
 
-A chat window (button at the bottom right, in the top section, and inside every career) where a student can ask in English, Hindi or Hinglish. It can:
+A chat view (in the sidebar and accessible inside each career) where a student can ask in English, Hindi or Hinglish. It can:
 
 - explain careers in simple words and **compare** two or more careers
 - help with **subject selection** (it asks class, board and interests first)
@@ -53,7 +43,7 @@ How it behaves (set in `server/mentor-prompt.js`, change it there):
 
 **Important:** the labels and rules are instructions to an AI model. A model can still make mistakes or ignore an instruction. The app shows a notice saying so. Review real conversations before telling students to rely on it.
 
-Optional Google sign-in is a separate adult/parent pilot, disabled until configured. See [Account setup](ACCOUNT_SETUP.md). Guest career exploration and workshop notes do not require login and are not synced.
+The workspace and mentor API require a Google-backed session. Notes are still browser-local and do not sync.
 
 ### Set the AI Mentor up
 

@@ -1,11 +1,17 @@
 {
+  "buildCommand": "node build-public.js",
+  "outputDirectory": "public-dist",
   "functions": {
-    "api/chat.js": { "maxDuration": 60 }
+    "api/chat.js": { "maxDuration": 60 },
+    "api/workspace.js": { "includeFiles": "private/*.html" }
   },
+  "rewrites": [
+    { "source": "/workspace", "destination": "/api/workspace" },
+    { "source": "/workspace.html", "destination": "/api/workspace" },
+    { "source": "/guidance.html", "destination": "/api/workspace?page=guidance" }
+  ],
   "headers": [
-    {
-      "source": "/sw.js",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
-    }
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/account.html", "headers": [{ "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" }] }
   ]
 }

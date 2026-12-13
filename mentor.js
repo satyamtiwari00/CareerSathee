@@ -390,6 +390,7 @@
         method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: history, replyLanguage: ui.mode, uiLang: CS.lang(), context: buildContext(c) })
       });
+      if (res.status === 401) { location.assign('/account.html'); return; }
       if (!res.ok) {
         let code = 'generic', after = 0;
         try { const j = await res.json(); if (j && j.error && j.error.code) code = j.error.code; } catch (e) { code = (res.status === 404 || res.status === 405) ? 'not_connected' : 'generic'; }
@@ -468,7 +469,8 @@
     }
     ui.error = null; ui.histOpen = false; save();
     renderAll(true);
-    if (!dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
+    if (window.CSWorkspace) window.CSWorkspace.show('mentor-view', false);
+    if (!dlg.open) { try { if (window.CSWorkspace) dlg.show(); else dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
     checkHealth(false);
     const i = $('#mInput', dlg); if (i && !i.disabled) i.focus({ preventScroll: true });
   }

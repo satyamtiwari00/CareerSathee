@@ -1,31 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="color-scheme" content="light">
-  <title>Account | Career Saathi</title>
-  <link rel="stylesheet" href="./account.css">
-  <script defer src="./account.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<title>Sign in | Career Saathi</title>
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/account.css">
+<script defer src="/account.js"></script>
 </head>
 <body>
 <main class="account">
-  <a class="home" href="./index.html">← Career Saathi</a>
-  <h1>Account</h1>
-  <p>Career Saathi’s practice tasks and career comparisons are open to all ages. No account is needed.</p>
-  <a class="guest" href="./index.html#kaam-aazmao">Continue without an account →</a>
-  <p class="quiet">You can try tasks, compare your results, and save your notes in this browser.</p>
-  <p role="status" id="account-status">Checking sign-in availability…</p>
-  <div id="account-start" hidden>
-    <p class="quiet">Optional Google sign-in is an adult pilot. If you are a parent or guardian, use your own account, not a child’s.</p>
-    <label class="attest"><input id="account-adult" type="checkbox"><span>I am 18 or older and am using my own Google account.</span></label>
-    <button id="account-continue" type="button" disabled>Open Google sign-in</button>
-  </div>
-  <div id="account-google"></div>
-  <button id="account-logout" type="button" hidden>Sign out</button>
-  <p class="quiet">If you choose Google sign-in, we use your Google account identifier to verify you. We do not save your email, name, or photo. Your notes and task answers are not uploaded.</p>
-  <noscript><p>Sign-in requires JavaScript. You can still return to the website without an account.</p></noscript>
+ <a class="brand home" href="/"><img src="/brand/mark.webp" alt="" width="36" height="36">Career Saathi</a>
+ <h1 id="account-title">Sign in or create an account</h1>
+ <p id="account-intro">Use Google to open your Career Saathi workspace. New and returning users use the same button.</p>
+ <div id="account-start" hidden>
+  <p class="quiet">If you’re under 18, ask a parent or guardian to sign in with their own account and explore with you.</p>
+  <label class="attest"><input id="account-adult" type="checkbox"><span>I’m 18 or older and using my own Google account.</span></label>
+  <button id="account-continue" type="button" hidden>Try again</button>
+ </div>
+ <div id="account-google"></div>
+ <p role="status" id="account-status">Checking sign-in…</p>
+ <a class="sign" id="account-workspace" href="/workspace" hidden>Open workspace →</a>
+ <button id="account-logout" type="button" hidden>Sign out</button>
+ <p class="quiet account-privacy">Sign-in unlocks the workspace. Your notes and task answers still stay in this browser; they do not sync to Google.</p>
+ <noscript><p>Turn on JavaScript to sign in.</p></noscript>
 </main>
 </body>
 </html>

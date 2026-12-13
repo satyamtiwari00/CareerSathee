@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#153955">
@@ -10,13 +10,13 @@
 <script src="guidance.js" defer></script>
 </head>
 <body>
-<header class="top"><a href="./" class="brand"><img src="brand/mark.webp" alt="" width="36" height="36">Career Saathi</a><button id="language" type="button">हिन्दी</button></header>
+<header class="top"><a href="/workspace" class="brand"><img src="brand/mark.webp" alt="" width="36" height="36">Career Saathi</a><button id="language" type="button">हिन्दी</button></header>
 <main class="wrap">
 <section class="intro" aria-labelledby="workshop-title">
  <p class="kicker" data-t="eyebrow">CAREER DECISION WORKSHOP · CLASSES 9–12</p>
  <h1 id="workshop-title" data-t="title">You don’t have to choose a career today.</h1>
  <p data-t="intro">Try a task, compare two Indian pathways, and choose one thing to test this week.</p>
- <a href="./#kaam-aazmao" data-t="tryLink">Try the free missions →</a>
+ <a href="/workspace#kaam-aazmao" data-t="tryLink">Try the free missions →</a>
 </section>
 <form id="workshop">
 <section class="panel" aria-labelledby="reflect-title">
@@ -36,39 +36,13 @@
  <div id="routes" class="grid" aria-live="polite"></div>
  <p id="constraint-hint" class="callout"></p>
 </section>
-<section class="panel" id="application-checklist" aria-labelledby="application-title">
- <h2 id="application-title" data-t="application">Before you apply</h2>
- <p data-t="applicationHint">Once two paths interest you, check what each one actually requires. Use the official notice for your admission year before paying any fee.</p>
- <details class="checklist" open>
-  <summary data-t="after10">After Class 10: check your subjects</summary>
-  <ul>
-   <li data-t="after10Subjects">Ask your school which subject combinations are offered. Check whether a course you might want later requires a particular subject in Classes 11–12.</li>
-   <li data-t="after10Notice">Confirm the admission dates, documents and fees in your school or board’s current notice. In Bihar, check OFSS if the school or college is covered by it.</li>
-  </ul>
-  <p><a href="https://bihar.ofssbihar.net/Higher-Education/index.aspx" rel="noopener noreferrer" data-t="ofss">Bihar School Examination Board: OFSS ↗</a></p>
- </details>
- <details class="checklist">
-  <summary data-t="after12">After Class 12: check the course and college</summary>
-  <ul>
-   <li data-t="after12Prospectus">Find the programme’s current prospectus. Confirm required subjects, minimum marks, application dates and whether an entrance exam is needed.</li>
-   <li data-t="after12Exam">If the programme uses CUET-UG, check the NTA bulletin and the university’s own subject and admission rules. CUET is not required for every course.</li>
-   <li data-t="after12Costs">Check the institution’s status with the relevant regulator. Compare tuition, exam, travel and living costs. Check scholarship eligibility and deadlines separately.</li>
-  </ul>
-  <p class="checklist-links">
-   <a href="https://www.nta.gov.in/exams/cuet/" rel="noopener noreferrer" data-t="nta">NTA: CUET-UG ↗</a>
-   <a href="https://www.ugc.gov.in/" rel="noopener noreferrer" data-t="ugc">UGC: find a higher education institution ↗</a>
-   <a href="https://scholarships.gov.in/" rel="noopener noreferrer" data-t="nsp">National Scholarship Portal ↗</a>
-  </p>
- </details>
- <p class="small checklist-credit"><span data-t="inspired">Guidance reference:</span> <a href="https://www.youtube.com/watch?v=fdUsFHoo398" rel="noopener noreferrer">Sarthak Gupta on YouTube ↗</a></p>
-</section>
 <section class="panel" aria-labelledby="action-title">
  <h2 id="action-title" data-t="action">3. Pick one next step</h2>
  <p data-t="actionHint">Choose something small you can do in the next seven days.</p>
  <label><span data-t="do">I’ll do this next</span><select id="next" name="next" required></select></label>
  <div class="buttons"><button type="submit" class="primary" data-t="save">Save my next step</button><button type="button" id="reset" data-t="reset">Clear workshop</button></div>
  <p id="status" role="status"></p>
- <p class="small" data-t="privacy">No login needed. Only your choices are saved in this browser. They are not sent to an AI or attached to an account.</p>
+ <p class="small" data-t="privacy">Only your choices are saved in this browser. They are not sent to an AI or attached to an account.</p>
 </section>
 </form>
 <section class="panel" id="summary" aria-labelledby="brief-title" hidden>
@@ -83,6 +57,6 @@
  <a href="https://www.ncs.gov.in/" rel="noopener noreferrer">National Career Service ↗</a>
 </section>
 </main>
-<footer><a href="./" data-t="back">Back to Career Saathi</a></footer>
+<footer><a href="/workspace" data-t="back">Back to Career Saathi</a></footer>
 </body>
 </html>

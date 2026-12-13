@@ -240,20 +240,6 @@
     h.focus();
   }
 
-  const workshop = document.createElement('a');
-  workshop.className = 'btn';
-  workshop.href = './guidance.html?lang=en';
-  workshop.lang = 'en';
-  workshop.textContent = 'Compare two careers';
-  const heroActions = document.querySelector('.hero .cta');
-  if (heroActions) {
-    heroActions.append(workshop);
-    const account = document.createElement('a');
-    account.className = 'btn'; account.href = './account.html';
-    account.lang = 'en'; account.textContent = 'Account';
-    heroActions.append(account);
-  }
-
   function showFeedback(id, r) {
     const t = tracks[id], h = el('h3', t.title + ': feedback on your choices');
     h.tabIndex = -1;

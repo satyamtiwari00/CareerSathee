@@ -47,6 +47,10 @@ function readCookie(req, name) {
   const matches = raw.split(';').map(x => x.trim()).filter(x => x.startsWith(name + '='));
   return matches.length === 1 ? matches[0].slice(name.length + 1) : undefined;
 }
+function isSignedIn(req, cfg = readConfig(process.env), time = Math.floor(Date.now() / 1000)) {
+  const session = cfg && unseal(cfg.key, 'session:' + cfg.origin, readCookie(req, SESSION), time);
+  return Boolean(session && typeof session.uid === 'string' && /^[A-Za-z0-9_-]{43}$/.test(session.uid));
+}
 function put(res, status, body, cookies) {
   res.statusCode = status;
   if (cookies) res.setHeader('Set-Cookie', cookies);
@@ -69,8 +73,7 @@ function createAccountHandler({ env = process.env, verify = verifyGoogle, now = 
     res.setHeader('X-Content-Type-Options', 'nosniff');
     const cfg = readConfig(env);
     if (req.method === 'GET') {
-      const session = cfg && unseal(cfg.key, 'session:' + cfg.origin, readCookie(req, SESSION), now());
-      return put(res, 200, { enabled: Boolean(cfg), signedIn: !!(session && session.uid) });
+      return put(res, 200, { enabled: Boolean(cfg), signedIn: isSignedIn(req, cfg, now()) });
     }
     if (req.method !== 'POST') {
       res.setHeader('Allow', 'GET, POST');
@@ -117,4 +120,4 @@ function createAccountHandler({ env = process.env, verify = verifyGoogle, now = 
     } catch { return put(res, 401, { code: 'INVALID_SIGN_IN' }, [clearTx]); }
   };
 }
-module.exports = { createAccountHandler, readConfig };
+module.exports = { createAccountHandler, readConfig, isSignedIn };
