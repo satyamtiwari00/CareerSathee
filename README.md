@@ -4,9 +4,9 @@
 
 Career Saathi is a free web app for students in Classes 9 to 12. It lists 279 careers, and each one comes with a short hands-on activity you can do at home. If you enjoy the activity, add the career to your list. If not, skip it.
 
-It runs in any browser, installs on a phone like an app, and the career list works offline. There is no login and no app store download. The new **AI Mentor** chat needs internet and a small backend (see below).
+It runs in any browser, installs on a phone like an app, and the career list works offline. Guest use does not require a login or an app store download. The new **AI Mentor** chat needs internet and a small backend (see below).
 
-**Open the app:** https://satyamtiwari00.github.io/CareerSathee/
+**Open the app:** https://careersathee.vercel.app/ (static mirror: https://satyamtiwari00.github.io/CareerSathee/)
 
 ## What you can do in the app
 
@@ -26,6 +26,12 @@ It runs in any browser, installs on a phone like an app, and the career list wor
 खाता नहीं चाहिए। चुनाव और वैकल्पिक टिप्पणी सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं; ये सर्वर या एआई मेंटर को नहीं भेजे जाते। रिकॉर्ड हटाने से बाकी करियर सूची, गतिविधियाँ और बातचीत नहीं बदलतीं। ऐप कैश होने के बाद ये दोनों अभ्यास ऑफ़लाइन भी चलते हैं।
 
 ब्राउज़र जाँच: एक टर्मिनल में `python3 -m http.server 8802` चलाएँ। दूसरे में पायथन प्लेराइट और क्रोमियम उपलब्ध होने पर `python3 career-trials-browser-test.py` चलाएँ। पहले से उपलब्ध क्रोमियम की राह `CHROMIUM_PATH` से दे सकते हैं।
+
+## Career Decision Workshop
+
+Open **Compare two careers** on the home page, or follow the next-step link after a design or data mission. Compare illustrated Indian routes, reflect without a career-fit score, and save a seven-day next step and a shareable discussion note. The English/Hindi workshop works offline after the app is cached. Choices are stored in this browser, never sent to the AI Mentor, and can be cleared independently.
+
+See the [India-first product and pricing plan](docs/india-guidance-and-pricing.md) for sources and the proposed ₹49 non-renewing pass. There is no live checkout in this release.
 
 ## AI Mentor
 
@@ -47,15 +53,17 @@ How it behaves (set in `server/mentor-prompt.js`, change it there):
 
 **Important:** the labels and rules are instructions to an AI model. A model can still make mistakes or ignore an instruction. The app shows a notice saying so. Review real conversations before telling students to rely on it.
 
-### Set it up
+Optional Google sign-in is a separate adult/parent pilot, disabled until configured. See [Account setup](ACCOUNT_SETUP.md). Guest career exploration and workshop notes do not require login and are not synced.
 
-The Mentor needs a **backend** because an API key must never be placed in a web page. GitHub Pages cannot run server code or keep secrets, so the backend runs on a host that can. This project includes it as two Vercel functions (`api/chat.js`, `api/health.js`). They use plain Node 18+ with **no npm packages**.
+### Set the AI Mentor up
+
+The Mentor needs a **backend** because an API key must never be placed in a web page. GitHub Pages cannot run server code or keep secrets, so the backend runs on a host that can. This project includes it as two Vercel functions (`api/chat.js`, `api/health.js`). The chat and health functions use Node. The separate Google sign-in pilot uses the Google auth library.
 
 1. **Get an NVIDIA key.** Sign in at https://build.nvidia.com, open a model and choose "Get API Key". Keep it private. Check on that page whether your key can use the model you pick, and what limits apply. NVIDIA's rules can change.
 2. **Try it on your computer.**
    ```
    cp .env.example .env        # then open .env and paste your key after NVIDIA_API_KEY=
-   node server/dev-server.js   # or: npm start
+   node dev-server.js   # or: npm start
    ```
    Open http://localhost:3000 and tap **AI Mentor**. Without a key the Mentor says it is "not set up" and does not answer.
 3. **Put it online (Vercel, free Hobby plan; check Vercel's current limits).** Import the GitHub repository in Vercel. In *Settings, Environment Variables* add `NVIDIA_API_KEY` (and any other setting below), then redeploy. The whole app, including the Mentor, now works from your Vercel address.
@@ -138,7 +146,7 @@ No install is needed. Serve the folder with any static web server, for example:
 python3 -m http.server 3000
 ```
 
-Then open http://localhost:3000. Opening `index.html` directly by double-click also shows the app, but install and offline use only work through a web server. To use the AI Mentor locally, run `node server/dev-server.js` instead (see AI Mentor above).
+Then open http://localhost:3000. Opening `index.html` directly by double-click also shows the app, but install and offline use only work through a web server. To use the AI Mentor locally, run `node dev-server.js` instead (see AI Mentor above).
 
 ## Publish a change
 

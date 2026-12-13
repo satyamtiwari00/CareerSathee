@@ -7,8 +7,8 @@ const test = require('node:test');
 const { after } = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
-const { createHandler, createHealthHandler, readConfig, RateLimiter, sanitizeRequest } = require('../server/mentor-core');
-const { buildSystemPrompt } = require('../server/mentor-prompt');
+const { createHandler, createHealthHandler, readConfig, RateLimiter, sanitizeRequest } = require('./server/mentor-core');
+const { buildSystemPrompt } = require('./server/mentor-prompt');
 
 const SECRET = 'nvapi-SECRET-KEY-DO-NOT-LEAK-123456';
 
@@ -111,7 +111,7 @@ test('sends the key and the configured model to NVIDIA, key stays server side', 
 });
 
 test('model is changeable through environment only', () => {
-  assert.equal(readConfig({}).model, 'meta/llama-3.3-70b-instruct');
+  assert.equal(readConfig({}).model, 'nvidia/nemotron-3.5-lightning-30b-a3b');
   assert.equal(readConfig({ NVIDIA_MODEL: 'x/y' }).model, 'x/y');
 });
 
@@ -319,6 +319,6 @@ test('works when the host pre-parses the JSON body (Vercel style req.body)', asy
 });
 
 test('Vercel entry files export working handlers and never read the key at import time', () => {
-  const chat = require('../api/chat.js'), health = require('../api/health.js');
+  const chat = require('./api/chat.js'), health = require('./api/health.js');
   assert.equal(typeof chat, 'function'); assert.equal(typeof health, 'function');
 });

@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+node_modules/
+shots/
+__pycache__/

@@ -240,6 +240,25 @@
     h.focus();
   }
 
+  const workshop = document.createElement('a');
+  workshop.className = 'btn';
+  const updateWorkshop = () => {
+    const hi = document.documentElement.lang === 'hi';
+    workshop.href = './guidance.html?lang=' + (hi ? 'hi' : 'en');
+    workshop.lang = hi ? 'hi' : 'en';
+    workshop.textContent = hi ? 'दो करियर की तुलना करो' : 'Compare two careers';
+  };
+  const heroActions = document.querySelector('.hero .cta');
+  if (heroActions) {
+    updateWorkshop();
+    heroActions.append(workshop);
+    const account = document.createElement('a');
+    account.className = 'btn'; account.href = './account.html';
+    const updateAccount = () => {const hi = document.documentElement.lang === 'hi';account.lang=hi?'hi':'en';account.textContent=hi?'खाता':'Account';};
+    updateAccount();heroActions.append(account);
+    new MutationObserver(() => {updateWorkshop();updateAccount();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  }
+
   function showFeedback(id, r) {
     const t = tracks[id], h = el('h3', t.title + ': तुम्हारे चुनाव पर सुझाव');
     h.tabIndex = -1;
@@ -257,6 +276,9 @@
     edit.addEventListener('click', () => showTask(id));
     next.addEventListener('click', () => showTask(other));
     const actions = el('div', '', 'cs-trial-actions'); actions.append(edit, next);
+    const guide = el('a', 'इस अनुभव से अगला कदम चुनो', 'btn sm');
+    guide.href = './guidance.html?lang=hi&trial=' + id;
+    actions.append(guide);
     panel.append(actions);
     h.focus();
   }
