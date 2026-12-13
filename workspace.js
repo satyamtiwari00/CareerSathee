@@ -2,14 +2,72 @@
   'use strict';
   const sidebar = document.getElementById('workspace-nav');
   if (!sidebar) return;
+  const shell = sidebar.closest('.ws-layout');
+  const content = shell.querySelector('.ws-content');
   const menu = document.getElementById('ws-menu');
+  const top = menu.closest('header');
   const nav = [...sidebar.querySelectorAll('[data-view]')];
   const screens = [...document.querySelectorAll('[data-screen]')];
   const labels = Object.fromEntries(nav.map(a => [a.dataset.view, a.textContent]));
-  let current = '';
-  function drawer(open) {
-    menu.setAttribute('aria-expanded', String(open));
-    sidebar.classList.toggle('is-open', open);
+  const narrow = matchMedia('(max-width: 760px)');
+  const shapes = {
+    panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+    close: '<path d="m6 6 12 12M18 6 6 18"/>',
+    overview: '<rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/>',
+    browse: '<path d="M12 7c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V5c-4-1-7 0-9 2Zm0 0v14"/>',
+    'mentor-view': '<path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4A8 8 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7"/>',
+    'kaam-aazmao': '<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6m-6 4h6"/>',
+    account: '<circle cx="12" cy="8" r="3"/><path d="M5 20v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/>'
+  };
+  const icon = id => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shapes[id]+'</svg>';
+  function decorate(a, id) {
+    const label = a.textContent.trim(), span = document.createElement('span');
+    span.className = 'ws-nav-label'; span.textContent = label;
+    a.innerHTML = icon(id); a.append(span); a.title = label;
+  }
+  nav.forEach(a=>decorate(a,a.dataset.view));
+  decorate(sidebar.querySelector('.ws-account'),'account');
+  const brand = sidebar.querySelector('.ws-brand');
+  const label = document.createElement('span'); label.className='ws-nav-label'; label.textContent='Career Saathi';
+  brand.replaceChildren(brand.querySelector('img'),label); brand.title='Career Saathi';
+  function button(className, label, glyph) {
+    const b=document.createElement('button'); b.type='button'; b.className=className;
+    b.setAttribute('aria-label',label); b.title=label; b.innerHTML=icon(glyph); return b;
+  }
+  const close=button('ws-drawer-close ws-icon','Close navigation','close');
+  sidebar.prepend(close);
+  const toggle=button('ws-desktop-toggle ws-icon','Collapse sidebar','panel');
+  toggle.setAttribute('aria-controls',sidebar.id); top.prepend(toggle);
+  const shade=document.createElement('div');
+  shade.className='ws-backdrop'; shade.hidden=true; shade.setAttribute('aria-hidden','true');
+  shell.append(shade);
+  let current='', opened=false, collapsed=false;
+  try { collapsed=localStorage.getItem('cs.ui.sidebar')==='compact'; } catch {}
+  function setCompact() {
+    shell.classList.toggle('is-compact',collapsed);
+    const title=collapsed?'Expand sidebar':'Collapse sidebar';
+    toggle.setAttribute('aria-label',title); toggle.title=title;
+    toggle.setAttribute('aria-expanded',String(!collapsed));
+  }
+  toggle.onclick=()=>{
+    collapsed=!collapsed;
+    try { localStorage.setItem('cs.ui.sidebar',collapsed?'compact':'expanded'); } catch {}
+    setCompact();
+  };
+  setCompact();
+  function drawer(open, returnFocus=false) {
+    opened=open&&narrow.matches;
+    menu.setAttribute('aria-expanded',String(opened));
+    sidebar.classList.toggle('is-open',opened);
+    shade.hidden=!opened; content.inert=opened;
+    document.body.classList.toggle('ws-drawer-open',opened);
+    if (opened) {
+      sidebar.setAttribute('role','dialog'); sidebar.setAttribute('aria-modal','true');
+      close.focus();
+    } else {
+      sidebar.removeAttribute('role'); sidebar.removeAttribute('aria-modal');
+      if (returnFocus && narrow.matches) menu.focus();
+    }
   }
   function apply(id, openMentor) {
     if (!Object.hasOwn(labels, id)) id = 'overview';
@@ -35,17 +93,28 @@
   function route() { apply(location.hash.slice(1), true); }
   addEventListener('hashchange', route);
   addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
-  menu.onclick = () => drawer(menu.getAttribute('aria-expanded') !== 'true');
+  narrow.addEventListener('change',()=>drawer(false));
+  menu.onclick=()=>drawer(!opened);
+  close.onclick=()=>drawer(false,true);
+  shade.onclick=()=>drawer(false,true);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { drawer(false); menu.focus(); }
+    if (!opened) return;
+    if(event.key==='Escape'){event.preventDefault();drawer(false,true);}
+    if(event.key==='Tab'){
+      const targets=[...sidebar.querySelectorAll('a[href],button:not([disabled])')];
+      const first=targets[0],last=targets.at(-1);
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+      if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+    }
   });
   document.addEventListener('click', event => {
     const a = event.target.closest('a[href^="#"]:not([data-trial-career])');
     if (!a || !Object.hasOwn(labels, a.hash.slice(1)) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     window.CSWorkspace.show(a.hash.slice(1));
+    if(current==='mentor-view'&&document.activeElement?.closest('#mentor-view'))return;
     const heading = document.querySelector('#' + current + ' h1, #' + current + ' h2');
-    if (heading && current !== 'mentor-view') { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
+    if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
   });
   route();
 })();

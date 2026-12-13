@@ -1,6 +1,6 @@
 'use strict';
 const prefix='career-saathi-';
-const cacheName=prefix+'public-v14';
+const cacheName=prefix+'public-v15';
 const publicFiles=['/','/index.html','/landing.css','/brand/mark.webp','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(publicFiles)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
