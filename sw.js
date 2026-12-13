@@ -1,6 +1,6 @@
 /* Change this name to make every phone throw away its saved copy and download the app again. */
 const CACHE_PREFIX = 'career-saathi-';
-const CACHE = CACHE_PREFIX + 'guidance-v10';
+const CACHE = CACHE_PREFIX + 'practice-english-v11';
 
 const FILES = [
   './',
@@ -14,6 +14,9 @@ const FILES = [
   'guidance.js',
   'guidance-core.js',
   'guidance.css',
+  'account.html',
+  'account.css',
+  'account.js',
   'mentor.css',
   'brand/mark.webp',
   'fonts/bricolage-grotesque-latin-500-normal.woff2',

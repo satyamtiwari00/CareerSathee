@@ -255,20 +255,20 @@ footer p{margin:0}
       <div id="hero" aria-live="polite"></div>
     </div>
 
-    <section class="block cs-trials" id="kaam-aazmao" lang="hi" aria-labelledby="cs-trial-heading">
-      <p class="cs-trial-kicker">बिना खाते के, इसी पन्ने पर</p>
+    <section class="block cs-trials" id="kaam-aazmao" lang="en" aria-labelledby="cs-trial-heading">
+      <p class="cs-trial-kicker">No account needed</p>
       <h2 id="cs-trial-heading" tabindex="-1" lang="en">Compare two tasks</h2>
-      <p>एक ही स्कूल मेले की दो ज़िम्मेदारियाँ निभाओ। हर काम में दो फ़ैसले लो, अपने चुनाव पर सुझाव पाओ, फिर देखो किस तरह का काम तुम्हें ज़्यादा खींचता है।</p>
+      <p>Take on two roles at the same school book fair. Make decisions, get feedback, and compare which kind of work you enjoyed more.</p>
       <div class="cs-trial-grid">
         <article class="cs-trial-card">
-          <h3>ग्राफ़िक डिज़ाइन</h3>
-          <p>सोचो, पोस्टर देखकर किसी को सबसे पहले क्या पता चलना चाहिए।</p>
-          <button class="btn sm" type="button" data-trial-start="design">पोस्टर बनाकर देखो</button>
+          <h3>Graphic design</h3>
+          <p>Decide what someone should notice first on a poster.</p>
+          <button class="btn sm" type="button" data-trial-start="design">Design a poster</button>
         </article>
         <article class="cs-trial-card">
-          <h3>डेटा विश्लेषण</h3>
-          <p>मतों की छोटी तालिका देखकर टीम को मेले का समय सुझाओ।</p>
-          <button class="btn sm" type="button" data-trial-start="data">मतों से सुझाव बनाओ</button>
+          <h3>Data analysis</h3>
+          <p>Read a small vote table and recommend a time for the fair.</p>
+          <button class="btn sm" type="button" data-trial-start="data">Recommend a time</button>
         </article>
       </div>
       <div class="cs-trial-panel" hidden></div>
@@ -509,7 +509,7 @@ function renderDialog(){
     <div class="head"><span class="c-sec">${esc(L(SEC_L[c.s]))}</span>
       <h2 id="dlgT">${esc(L(c.n))}</h2><div class="c-alt">${esc(other(c.n))}</div></div>
     ${window.CS_ROADMAP ? window.CS_ROADMAP(c,lang) : ''}
-    ${['c024','c084'].includes(c.id)?`<a class="btn sm" lang="hi" href="#kaam-aazmao" data-trial-career="${c.id==='c024'?'design':'data'}">इसी काम की छोटी झलक आज़माओ</a>`:''}
+    ${['c024','c084'].includes(c.id)?`<a class="btn sm" lang="en" href="#kaam-aazmao" data-trial-career="${c.id==='c024'?'design':'data'}">Try a sample task</a>`:''}
     ${sheetHTML(c,'h3')}
     ${feedbackHTML(c.id)}
     <div class="verdict" id="dv">${verdictBtns(c.id)}</div>

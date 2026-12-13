@@ -18,7 +18,7 @@
     googleButton.replaceChildren();
     adult.checked = false;
     next.disabled = true;
-    setStatus(signedIn ? 'आप साइन इन हैं। इस डिवाइस के नोट्स पहले की तरह यहीं हैं।' : 'साइन इन करना वैकल्पिक है।');
+    setStatus(signedIn ? 'You are signed in. Your notes are still stored only in this browser.' : 'Signing in is optional.');
   }
   async function request(body) {
     const options = { cache: 'no-store', credentials: 'same-origin', redirect: 'error', headers: { Accept: 'application/json' } };
@@ -52,12 +52,15 @@
     try {
       const state = await request();
       if (!state.enabled) {
-        setStatus('Google साइन-इन अभी चालू नहीं है। नीचे दिए लिंक से बिना अकाउंट जारी रखें।');
+        start.hidden = true;
+        logout.hidden = true;
+        googleButton.replaceChildren();
+        setStatus('Google sign-in is not enabled yet. You can still continue without an account.');
         return;
       }
       setSignedIn(state.signedIn === true);
     } catch {
-      setStatus('साइन-इन अभी उपलब्ध नहीं है। अपने डिवाइस पर बिना अकाउंट जारी रखें।');
+      setStatus('Sign-in is unavailable right now. You can still continue without an account.');
     }
   }
   adult.addEventListener('change', () => {
@@ -70,7 +73,7 @@
     next.disabled = true;
     googleButton.replaceChildren();
     const serial = ++current;
-    setStatus('Google साइन-इन तैयार हो रहा है…');
+    setStatus('Getting Google sign-in ready…');
     try {
       const tx = await request({ action: 'start', adult: true });
       const id = await gis();
@@ -83,19 +86,19 @@
           googleButton.replaceChildren();
           activeRequest = true;
           next.disabled = true;
-          setStatus('साइन-इन की जाँच हो रही है…');
+          setStatus('Verifying your sign-in…');
           try {
             const result = await request({ action: 'finish', credential });
             if (!result.signedIn) throw new Error('UNSIGNED');
             setSignedIn(true);
-          } catch { setStatus('साइन-इन पूरा नहीं हुआ। फिर कोशिश करें या बिना अकाउंट जारी रखें।'); }
+          } catch { setStatus('Sign-in did not finish. Try again or continue without an account.'); }
           finally { activeRequest = false; next.disabled = !adult.checked; }
         }
       });
-      id.renderButton(googleButton, { theme: 'outline', text: 'continue_with', size: 'large', locale: 'hi' });
-      setStatus('अपना Google अकाउंट चुनें।');
+      id.renderButton(googleButton, { theme: 'outline', text: 'continue_with', size: 'large', locale: 'en' });
+      setStatus('Choose your Google account.');
     } catch {
-      setStatus('Google साइन-इन खुल नहीं पाया। फिर कोशिश करें या बिना अकाउंट जारी रखें।');
+      setStatus('Google sign-in could not open. Try again or continue without an account.');
     } finally {
       activeRequest = false;
       next.disabled = !adult.checked;
@@ -108,8 +111,8 @@
       if (id) id.disableAutoSelect();
       await request({ action: 'logout' });
       setSignedIn(false);
-      setStatus('आप साइन आउट हो गए हैं। डिवाइस के नोट्स नहीं हटाए गए।');
-    } catch { setStatus('साइन आउट पूरा नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।'); }
+      setStatus('You are signed out. Your notes are still in this browser.');
+    } catch { setStatus('Sign-out did not finish. Check your connection and try again.'); }
     finally { logout.disabled = false; }
   });
   window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });

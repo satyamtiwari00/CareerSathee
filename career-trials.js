@@ -4,38 +4,38 @@
   const root = document.getElementById('kaam-aazmao');
   if (!root) return;
   const KEY = 'cs.trials.v1';
-  const MOODS = ['फिर करना चाहूँगा', 'थोड़ा और आज़माना है', 'अभी नहीं'];
+  const MOODS = ['I would do this again', 'I want to try a little more', 'Not right now'];
   const VOTES = [
-    ['शुक्रवार, दोपहर ३ बजे', 8],
-    ['शनिवार, सुबह १० बजे', 14],
-    ['शनिवार, दोपहर १२ बजे', 6]
+    ['Friday at 3 p.m.', 8],
+    ['Saturday at 10 a.m.', 14],
+    ['Saturday at noon', 6]
   ];
   const tracks = {
     design: {
-      title: 'ग्राफ़िक डिज़ाइन',
-      titleLine: 'ऐसा पोस्टर बनाओ जिसे दूर से पढ़ सकें',
-      work: 'तुम्हारा स्कूल पुस्तक मेला लगा रहा है। पोस्टर स्कूल की दीवार पर लगेगा। चलते-चलते पढ़ने वाले को तुरंत पता चलना चाहिए कि क्या है, कब है और कहाँ है।',
-      first: 'सबसे बड़े अक्षरों में क्या लिखोगे?',
-      a: ['स्कूल का नाम', 'पुस्तक मेला', 'सभी का स्वागत है'],
-      second: 'समय और जगह कैसे दिखाओगे?',
-      b: ['छोटे अक्षरों में सबसे नीचे', 'शीर्षक के नीचे, बड़े और गहरे अक्षरों में', 'रंगीन चित्र के ऊपर हल्के अक्षरों में'],
+      title: 'Graphic design',
+      titleLine: 'Design a poster people can read from a distance',
+      work: 'Your school is holding a book fair. The poster will hang on a school wall. People walking past should be able to tell what the event is, when it happens, and where to go.',
+      first: 'What should be in the largest text?',
+      a: ['School name', 'Book fair', 'Everyone is welcome'],
+      second: 'How would you show the time and place?',
+      b: ['In small text at the bottom', 'Below the headline, in large bold text', 'In pale text over a colourful picture'],
       correct: [1, 1],
-      why: ['पहली नज़र में कार्यक्रम का नाम दिखना चाहिए। स्कूल का नाम और स्वागत की बात उसके बाद आ सकती हैं।', 'समय और जगह को साथ में, साफ़ और बड़े अक्षरों में रखने से अगला कदम समझ आता है।'],
-      enjoyed: 'क्या तुम्हें यह तय करना अच्छा लगा कि पहले क्या दिखे? अगली बार एक दोस्त को पोस्टर तीन सेकंड दिखाओ और पूछो कि उसे क्या याद रहा।',
-      compare: 'दर्शक की नज़र समझना और जानकारी साफ़ दिखाना'
+      why: ['People should notice the event name first. The school name and welcome message can come after it.', 'Putting the time and place together in clear, large text makes it easy to know where and when to go.'],
+      enjoyed: 'Did you enjoy deciding what people should notice first? Next time, show a friend the poster for three seconds and ask what they remember.',
+      compare: 'Guide the reader’s eye and make key information easy to find.'
     },
     data: {
-      title: 'डेटा विश्लेषण',
-      titleLine: 'मतों के आधार पर मेले का समय सुझाओ',
-      work: 'सोचो कि मेले की टीम को समय चुनना है। यह अभ्यास काल्पनिक है: ४० छात्रों से पूछा गया; २८ ने जवाब दिया। नीचे की तालिका देखकर समिति के लिए एक सिफ़ारिश बनाओ।',
-      first: 'अभी मिले मतों के आधार पर किस समय का सुझाव दोगे?',
+      title: 'Data analysis',
+      titleLine: 'Use votes to recommend a time for the fair',
+      work: 'The fair committee needs to pick a time. In this fictional exercise, 40 students were asked and 28 replied. Read the table and make a recommendation.',
+      first: 'Which time would you recommend based on the votes so far?',
       a: VOTES.map(row => row[0]),
-      second: 'समिति को सुझाव की कौन-सी सीमा बताओगे?',
-      b: ['कहेंगे कि पूरे स्कूल ने इसी समय को चुना', 'कहेंगे कि तालिका देखने की ज़रूरत नहीं है', 'कहेंगे कि १२ छात्रों का जवाब नहीं आया, इसलिए प्रस्ताव अभी पक्का नहीं है'],
+      second: 'What limitation would you tell the committee about?',
+      b: ['The whole school chose this time', 'There is no need to look at the table', '12 students did not respond, so the recommendation is provisional'],
       correct: [1, 2],
-      why: ['शनिवार सुबह १० बजे के लिए सबसे ज़्यादा, १४ मत मिले। इसका मतलब बाकी मत गलत नहीं हैं।', '४० में से १२ ने जवाब नहीं दिया। जो नतीजा है, वह जवाब देने वाले २८ छात्रों का है, पूरे स्कूल का नहीं।'],
-      enjoyed: 'क्या तुम्हें संख्याओं से निर्णय निकालना अच्छा लगा? अगली बार पूछो कि जवाब न देने वाले छात्रों से राय कैसे ली जाए।',
-      compare: 'संख्याओं से सुझाव देना और उसकी सीमा पहचानना'
+      why: ['Saturday at 10 a.m. received the most votes: 14. That does not make the other preferences wrong.', '12 of 40 students did not respond. The result reflects the 28 replies, not the whole school.'],
+      enjoyed: 'Did you enjoy using numbers to make a decision? Next time, consider how you would hear from the students who did not reply.',
+      compare: 'Make a recommendation from data and explain its limits.'
     }
   };
   const ownTrack = id => Object.prototype.hasOwnProperty.call(tracks, id);
@@ -72,9 +72,9 @@
   function updateCompare() {
     compare.replaceChildren();
     const shown = Object.keys(tracks).filter(id => results[id]);
-    compare.append(el('h3', 'अपने दोनों अनुभव मिलाकर देखो'));
+    compare.append(el('h3', 'Your results side by side'));
     if (!shown.length) {
-      compare.append(el('p', 'पहला काम करके देखो। दोनों काम पूरे होने पर यहाँ साथ-साथ दिखेंगे।'));
+      compare.append(el('p', 'Try your first task. When you finish both, you can compare them here.'));
       return;
     }
     const row = el('div', '', 'cs-trial-grid');
@@ -82,36 +82,36 @@
       const t = tracks[id], r = results[id], col = el('article', '', 'cs-trial-card');
       col.append(el('h4', t.title), el('p', t.compare));
       if (r) {
-        col.append(el('p', 'तुम्हारा अनुभव: ' + MOODS[r.mood], 'cs-trial-mood'));
+        col.append(el('p', 'How it felt: ' + MOODS[r.mood], 'cs-trial-mood'));
         if (id === 'data') col.append(recommendation(r).card);
         else col.append(poster(r).sample);
-        if (r.note) col.append(el('p', 'तुम्हारी वजह: ' + r.note, 'cs-trial-note'));
-      } else col.append(el('p', 'यह काम अभी नहीं आज़माया।'));
-      const open = button(r ? 'फिर से देखो' : 'यह काम आज़माओ');
-      open.setAttribute('aria-label', t.title + (r ? ' फिर से देखो' : ' आज़माओ'));
+        if (r.note) col.append(el('p', 'Your reason: ' + r.note, 'cs-trial-note'));
+      } else col.append(el('p', 'You have not tried this task yet.'));
+      const open = button(r ? 'Review task' : 'Try task');
+      open.setAttribute('aria-label', (r ? 'Review ' : 'Try ') + t.title);
       open.addEventListener('click', () => showTask(id));
       col.append(open);
       row.append(col);
     }
     compare.append(row);
     const tip = shown.length === 2
-      ? 'अगला कदम: जिस काम में जिज्ञासा बनी रही, उसका एक अलग काम आज़माओ। अगर काम पसंद आया पर कठिन लगा, तो मदद लेकर फिर करो। यहाँ कोई करियर तय नहीं होता।'
-      : 'दूसरा काम भी आज़माओ। तुलना आसान होगी: कहाँ दिल लगा, और कहाँ सिर्फ़ काम आसान लगा?';
+      ? 'Next step: try another activity in the area that made you curious. If you liked a difficult task, try it again with help. These exercises do not decide your career.'
+      : 'Try the other task too. Then ask yourself: which one held your interest, and which one just felt easier?';
     compare.append(el('p', tip));
-    const clear = button('इन दोनों अभ्यासों का रिकॉर्ड हटाओ');
+    const clear = button('Clear both task records');
     clear.addEventListener('click', () => {
-      if (!window.confirm('दोनों अभ्यासों का रिकॉर्ड हटाएँ? बाकी करियर सूची और गतिविधियाँ नहीं बदलेंगी।')) return;
+      if (!window.confirm('Clear both task records? Your saved careers and other activity will not change.')) return;
       try {
         localStorage.removeItem(KEY);
       } catch (_) {
-        announce.textContent = 'इस ब्राउज़र ने रिकॉर्ड हटाने की अनुमति नहीं दी।';
+        announce.textContent = 'This browser could not clear your records.';
         return;
       }
       Object.keys(results).forEach(id => delete results[id]);
       panel.hidden = true;
       panel.replaceChildren();
       updateCompare();
-      announce.textContent = 'अभ्यासों का रिकॉर्ड हटा दिया गया।';
+      announce.textContent = 'Both task records were cleared.';
       root.querySelector('h2').focus();
     });
     compare.append(clear);
@@ -120,15 +120,15 @@
   function poster(data) {
     const sample = el('div', '', 'cs-trial-poster');
     const head = el('strong', '', 'cs-trial-poster-head');
-    const details = el('span', 'शनिवार, सुबह १० बजे · स्कूल का मैदान', 'cs-trial-poster-details');
+    const details = el('span', 'Saturday at 10 a.m. · School grounds', 'cs-trial-poster-details');
     const extra = el('span');
     sample.append(head, extra, details);
     const update = () => {
-      head.textContent = data.first < 0 ? 'तुम्हारा शीर्षक यहाँ दिखेगा' : tracks.design.a[data.first];
+      head.textContent = data.first < 0 ? 'Your headline will appear here' : tracks.design.a[data.first];
       extra.textContent = tracks.design.a.filter((_, i) => data.first !== i).join(' · ');
       sample.dataset.details = ['small', 'clear', 'image'][data.second] ?? 'pending';
-      const semantic = data.second === 0 ? ' (छोटे अक्षरों में)' : data.second === 2 ? ' (चित्र पर हल्के अक्षरों में)' : '';
-      details.textContent = 'शनिवार, सुबह १० बजे · स्कूल का मैदान' + semantic;
+      const semantic = data.second === 0 ? ' (in small text)' : data.second === 2 ? ' (in pale text over the image)' : '';
+      details.textContent = 'Saturday at 10 a.m. · School grounds' + semantic;
     };
     update();
     return { sample, update };
@@ -137,11 +137,11 @@
   function recommendation(data) {
     const card = el('div', '', 'cs-trial-recommendation');
     const date = el('p'), limit = el('p'), next = el('p');
-    card.append(el('strong', 'समिति के लिए तुम्हारा सुझाव'), date, limit, next);
+    card.append(el('strong', 'Your recommendation to the committee'), date, limit, next);
     const update = () => {
-      date.textContent = data.first < 0 ? 'अपना सुझाया समय चुनो।' : 'प्रस्तावित समय: ' + VOTES[data.first][0] + '।';
-      limit.textContent = data.second < 0 ? 'बताओ कि समिति को नतीजे के बारे में क्या जानना चाहिए।' : 'समिति से कहूँगा: ' + tracks.data.b[data.second] + '।';
-      next.textContent = data.next?.trim() ? 'अगला कदम: ' + data.next.trim() : 'अगला कदम यहाँ दिखेगा।';
+      date.textContent = data.first < 0 ? 'Choose a time to recommend.' : 'Suggested time: ' + VOTES[data.first][0];
+      limit.textContent = data.second < 0 ? 'Choose what the committee should know about the results.' : 'What I would tell the committee: ' + tracks.data.b[data.second] + '.';
+      next.textContent = data.next?.trim() ? 'Next step: ' + data.next.trim() : 'Your next step will appear here.';
     };
     update();
     return {card, update};
@@ -149,14 +149,14 @@
 
   function voteTable() {
     const table = el('table', '', 'cs-trial-table');
-    table.append(el('caption', 'अभ्यास के आँकड़े: जवाब देने वाले २८ छात्रों के मत'));
+    table.append(el('caption', 'Practice data: votes from 28 students'));
     const head = el('thead'), hr = el('tr');
-    for (const name of ['समय', 'मत']) {
+    for (const name of ['Time', 'Votes']) {
       const cell = el('th', name); cell.scope = 'col'; hr.append(cell);
     }
     head.append(hr); table.append(head);
     const body = el('tbody');
-    const format = new Intl.NumberFormat('hi-IN-u-nu-deva');
+    const format = new Intl.NumberFormat('en-IN');
     for (const [time, count] of VOTES) {
       const tr = el('tr'), th = el('th', time); th.scope = 'row';
       tr.append(th, el('td', format.format(count))); body.append(tr);
@@ -197,30 +197,30 @@
     const update = () => { preview?.update(); memo?.update(); };
     choices(form, t.first, t.a, 'first', demo.first, i => { demo.first = i; update(); });
     choices(form, t.second, t.b, 'second', demo.second, i => { demo.second = i; update(); });
-    if (preview) form.append(el('p', 'तुम्हारे चुनाव से बना नमूना:', 'cs-trial-note'), preview.sample);
+    if (preview) form.append(el('p', 'Preview based on your choices:', 'cs-trial-note'), preview.sample);
     const nextStep = el('textarea');
     if (memo) {
-      const label = el('label', 'समय पक्का करने से पहले समिति क्या करे? एक छोटा कदम लिखो।');
+      const label = el('label', 'What should the committee do before fixing the time? Write one small next step.');
       label.htmlFor = 'cs-trial-next';
       nextStep.id = 'cs-trial-next'; nextStep.rows = 2; nextStep.required = true;
       nextStep.minLength = 8; nextStep.maxLength = 140; nextStep.value = demo.next;
       nextStep.addEventListener('input', () => { nextStep.setCustomValidity(''); demo.next = nextStep.value; update(); });
       form.append(label, nextStep, memo.card);
     }
-    choices(form, 'काम करते समय कैसा लगा?', MOODS, 'mood', prior?.mood ?? -1);
-    const noteLabel = el('label', 'कौन-सा हिस्सा अच्छा लगा या मुश्किल था? (लिखना ज़रूरी नहीं)');
+    choices(form, 'How did the task feel?', MOODS, 'mood', prior?.mood ?? -1);
+    const noteLabel = el('label', 'What did you enjoy or find difficult? (Optional)');
     noteLabel.htmlFor = 'cs-trial-note';
     const note = el('textarea');
     note.id = 'cs-trial-note'; note.name = 'note'; note.maxLength = 180; note.rows = 2;
     note.value = prior?.note || '';
     form.append(noteLabel, note);
-    const privacy = el('p', 'अपना नाम या स्कूल मत लिखो। ये जवाब सिर्फ़ इसी ब्राउज़र में रहते हैं, कहीं भेजे नहीं जाते।', 'cs-trial-note');
-    const save = button('अपने काम पर सुझाव देखो', 'submit');
+    const privacy = el('p', 'Do not include your name or school. Your answers stay in this browser and are not uploaded.', 'cs-trial-note');
+    const save = button('See feedback', 'submit');
     form.append(privacy, save);
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (memo && nextStep.value.trim().length < 8) {
-        nextStep.setCustomValidity('कम से कम ८ अक्षरों में अपना अगला कदम लिखो।');
+        nextStep.setCustomValidity('Write at least 8 characters for your next step.');
         nextStep.reportValidity();
         return;
       }
@@ -234,7 +234,7 @@
       catch (_) { persistent = false; }
       showFeedback(id, r);
       updateCompare();
-      announce.textContent = persistent ? 'तुम्हारे चुनाव इसी ब्राउज़र में सहेजे गए।' : 'ब्राउज़र में सहेज नहीं पाए। इस पन्ने को बंद करने तक तुम्हारे चुनाव दिखेंगे।';
+      announce.textContent = persistent ? 'Your choices were saved in this browser.' : 'The browser could not save your choices. They will remain visible until you leave this page.';
     });
     panel.append(form);
     h.focus();
@@ -242,42 +242,37 @@
 
   const workshop = document.createElement('a');
   workshop.className = 'btn';
-  const updateWorkshop = () => {
-    const hi = document.documentElement.lang === 'hi';
-    workshop.href = './guidance.html?lang=' + (hi ? 'hi' : 'en');
-    workshop.lang = hi ? 'hi' : 'en';
-    workshop.textContent = hi ? 'दो करियर की तुलना करो' : 'Compare two careers';
-  };
+  workshop.href = './guidance.html?lang=en';
+  workshop.lang = 'en';
+  workshop.textContent = 'Compare two careers';
   const heroActions = document.querySelector('.hero .cta');
   if (heroActions) {
-    updateWorkshop();
     heroActions.append(workshop);
     const account = document.createElement('a');
     account.className = 'btn'; account.href = './account.html';
-    const updateAccount = () => {const hi = document.documentElement.lang === 'hi';account.lang=hi?'hi':'en';account.textContent=hi?'खाता':'Account';};
-    updateAccount();heroActions.append(account);
-    new MutationObserver(() => {updateWorkshop();updateAccount();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    account.lang = 'en'; account.textContent = 'Account';
+    heroActions.append(account);
   }
 
   function showFeedback(id, r) {
-    const t = tracks[id], h = el('h3', t.title + ': तुम्हारे चुनाव पर सुझाव');
+    const t = tracks[id], h = el('h3', t.title + ': feedback on your choices');
     h.tabIndex = -1;
     panel.replaceChildren(h);
     const lines = el('ul', '', 'cs-trial-feedback');
     [r.first, r.second].forEach((v, i) => {
       const options = i === 0 ? t.a : t.b, same = v === t.correct[i];
       const li = el('li');
-      li.append(el('strong', (same ? 'अच्छा चुनाव: ' : 'इस चुनाव पर फिर सोचो: ') + options[v]), el('p', t.why[i]));
+      li.append(el('strong', (same ? 'Good choice: ' : 'Reconsider this choice: ') + options[v]), el('p', t.why[i]));
       lines.append(li);
     });
-    panel.append(id === 'data' ? recommendation(r).card : poster(r).sample, lines, el('p', t.enjoyed), el('p', 'ये अभ्यास के सुझाव हैं, योग्यता का अंक या कोई करियर सलाह नहीं। लिखी हुई टिप्पणी की जाँच नहीं होती।', 'cs-trial-note'));
-    const edit = button('फिर से आज़माओ'), other = id === 'design' ? 'data' : 'design';
-    const next = button('दूसरा काम आज़माओ');
+    panel.append(id === 'data' ? recommendation(r).card : poster(r).sample, lines, el('p', t.enjoyed), el('p', 'This is practice feedback, not an aptitude score or a career recommendation. Your written response is not graded.', 'cs-trial-note'));
+    const edit = button('Try again'), other = id === 'design' ? 'data' : 'design';
+    const next = button('Try the other task');
     edit.addEventListener('click', () => showTask(id));
     next.addEventListener('click', () => showTask(other));
     const actions = el('div', '', 'cs-trial-actions'); actions.append(edit, next);
-    const guide = el('a', 'इस अनुभव से अगला कदम चुनो', 'btn sm');
-    guide.href = './guidance.html?lang=hi&trial=' + id;
+    const guide = el('a', 'Choose your next step', 'btn sm');
+    guide.href = './guidance.html?lang=en&trial=' + id;
     actions.append(guide);
     panel.append(actions);
     h.focus();
