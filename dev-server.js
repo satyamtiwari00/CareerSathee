@@ -9,7 +9,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = __dirname;
 
 function loadEnvFile(file) {
   let text;
@@ -29,14 +29,14 @@ function loadEnvFile(file) {
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2',
-  '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml'
+  '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml'
 };
 // Only these are served as static files. Server code, .env and tests are never reachable over HTTP.
-const STATIC_OK = new Set(['index.html', 'mentor.js', 'mentor.css', 'sw.js', 'manifest.webmanifest']);
+const STATIC_OK = new Set(['index.html', 'mentor.js', 'mentor.css', 'sw.js', 'manifest.webmanifest', 'roadmap.js', 'career-trials.js', 'career-trials.css', 'guidance.html', 'guidance-core.js', 'guidance.js', 'guidance.css', 'account.html', 'account.css', 'account.js']);
 
 function createServer(env) {
   if (env) Object.assign(process.env, env);
-  const { createHandler, createHealthHandler } = require('./mentor-core');
+  const { createHandler, createHealthHandler } = require('./server/mentor-core');
   const chat = createHandler();
   const health = createHealthHandler();
 
@@ -45,12 +45,26 @@ function createServer(env) {
     try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
     catch (e) { res.statusCode = 400; return res.end('Bad request'); }
 
+    if (pathname === '/api/account') {
+      const handle = require('./api/account');
+      if (req.method !== 'POST') return handle(req, res);
+      const chunks = [];
+      let size = 0;
+      for (const name of ['error','aborted']) req.on(name, () => { if (!res.headersSent) { res.statusCode = 400; res.end(); } });
+      req.on('data', chunk => {
+        size += chunk.length;
+        if (size > 12000) { if (!res.headersSent) { res.statusCode = 413; res.end(); } return; }
+        chunks.push(chunk);
+      });
+      req.on('end', () => { if (!res.writableEnded) { req.body = Buffer.concat(chunks); handle(req, res); } });
+      return;
+    }
     if (pathname === '/api/chat') return chat(req, res).catch(() => { try { res.statusCode = 500; res.end(); } catch (e) {} });
     if (pathname === '/api/health') return health(req, res);
 
     if (pathname === '/') pathname = '/index.html';
     const rel = pathname.replace(/^\/+/, '');
-    const ok = STATIC_OK.has(rel) || /^(fonts|icons)\/[A-Za-z0-9._-]+$/.test(rel);
+    const ok = STATIC_OK.has(rel) || /^(fonts|icons|brand)\/[A-Za-z0-9._-]+$/.test(rel);
     const file = path.join(ROOT, rel);
     if (!ok || !file.startsWith(ROOT + path.sep)) { res.statusCode = 404; return res.end('Not found'); }
     fs.readFile(file, (err, data) => {
@@ -65,7 +79,7 @@ function createServer(env) {
 if (require.main === module) {
   loadEnvFile(path.join(ROOT, '.env'));
   const port = parseInt(process.env.PORT, 10) || 3000;
-  const { readConfig } = require('./mentor-core');
+  const { readConfig } = require('./server/mentor-core');
   const cfg = readConfig();
   createServer().listen(port, () => {
     console.log(`Career Saathi running at http://localhost:${port}`);

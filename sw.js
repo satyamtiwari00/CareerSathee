@@ -1,6 +1,6 @@
 /* Change this name to make every phone throw away its saved copy and download the app again. */
 const CACHE_PREFIX = 'career-saathi-';
-const CACHE = CACHE_PREFIX + 'trials-v8';
+const CACHE = CACHE_PREFIX + 'guidance-v9';
 
 const FILES = [
   './',
@@ -10,6 +10,10 @@ const FILES = [
   'roadmap.js',
   'career-trials.js',
   'career-trials.css',
+  'guidance.html',
+  'guidance.js',
+  'guidance-core.js',
+  'guidance.css',
   'mentor.css',
   'brand/mark.webp',
   'fonts/bricolage-grotesque-latin-500-normal.woff2',

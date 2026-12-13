@@ -1,0 +1,13 @@
+# Optional adult/parent account pilot
+
+The full career explorer, saved items, and guided activities remain available as a guest. The account panel does not provide cloud sync, age verification, parental consent, payment, or membership entitlements. Student work remains on-device and is never uploaded by the account code. Do not ask under-18 students to sign in, or use an adult account to add their personal information. An adult checkbox is self-attestation, not an age check.
+
+## Production activation
+
+1. In [Google Auth Platform](https://console.cloud.google.com/auth/clients) choose a Google Cloud project belonging to Career Saathi. Set the branding/audience and create a **Web application** OAuth client. Add `https://careersathee.vercel.app` as an authorized JavaScript origin (no path or trailing slash). This implementation uses the Google Identity Services **popup** ID-token callback; it does not receive OAuth redirect callbacks or ask for access to Drive, Gmail or other Google APIs.
+2. In the Vercel **Career Saathi** project set `CAREER_GOOGLE_CLIENT_ID` to the web client ID, `CAREER_AUTH_ORIGIN` to exactly `https://careersathee.vercel.app`, and `CAREER_SESSION_SECRET` to a unique 32-byte secret encoded in hex (`openssl rand -hex 32`), stored as a sensitive environment variable. Never send the secret in chat, commit it, or paste it into browser JavaScript. No Google client secret is needed for this flow.
+3. Redeploy and smoke-test on the exact configured origin: guest, show consent, Google sign-in, reload, sign-out, failed provider attempt. A non-production preview needs its own authorized origin and separate secret; do not enable on GitHub Pages, which has no server route. In Google testing mode use a permitted test account; complete applicable branding/production steps before wider access.
+
+The authenticating API is private/no-store and rejects state changes from other origins. A short-lived nonce ties Google's cryptographically verified ID token to the first-party initiating browser. The transaction cookie is cleared after verification; there is no central transaction replay database. The signed session cookie contains only a keyed pseudonymous identifier and expiry, expires after eight hours and is cleared by sign-out; a copied cookie is not centrally revoked. Neither additional student data collection nor paid checkout should be launched until age/parental consent, data retention/deletion, and backend entitlements have their own implementation.
+
+See [Google setup](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) and [server token verification](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token).

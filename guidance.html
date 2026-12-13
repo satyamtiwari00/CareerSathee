@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153955">
+<title>Career Saathi • Decision Workshop</title>
+<link rel="stylesheet" href="guidance.css">
+<script src="guidance-core.js" defer></script>
+<script src="guidance.js" defer></script>
+</head>
+<body>
+<header class="top"><a href="./" class="brand"><img src="brand/mark.webp" alt="" width="36" height="36">Career Saathi</a><button id="language" type="button">हिन्दी</button></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="workshop-title">
+ <p class="kicker" data-t="eyebrow">CAREER DECISION WORKSHOP · CLASSES 9–12</p>
+ <h1 id="workshop-title" data-t="title">You don’t have to choose a career today.</h1>
+ <p data-t="intro">Try a task, compare two Indian pathways, and choose one thing to test this week.</p>
+ <a href="./#kaam-aazmao" data-t="tryLink">Try the free missions →</a>
+</section>
+<form id="workshop">
+<section class="panel" aria-labelledby="reflect-title">
+ <h2 id="reflect-title" data-t="reflect">1. Think about the work</h2>
+ <p data-t="reflectHint">A hard first attempt is not evidence that you’re bad at it.</p>
+ <div class="grid">
+ <label><span data-t="first">First career</span><select id="first" name="first" required></select></label>
+ <label><span data-t="second">Second career</span><select id="second" name="second" required></select></label>
+ <label><span data-t="enjoy">Which work would you happily try again?</span><select id="enjoy" name="enjoy" required></select></label>
+ <label><span data-t="practice">What felt hard but worth practising?</span><select id="practice" name="practice" required></select></label>
+ </div>
+</section>
+<section class="panel" aria-labelledby="compare-title">
+ <h2 id="compare-title" data-t="compare">2. Compare real routes in India</h2>
+ <p data-t="compareHint">These are examples, not eligibility decisions. Verify fees, subjects and admission rules on the official site for your year.</p>
+ <label><span data-t="constraint">What do you need to check first?</span><select id="constraint" name="constraint" required></select></label>
+ <div id="routes" class="grid" aria-live="polite"></div>
+ <p id="constraint-hint" class="callout"></p>
+</section>
+<section class="panel" aria-labelledby="action-title">
+ <h2 id="action-title" data-t="action">3. Pick one next step</h2>
+ <p data-t="actionHint">Choose something small you can do in the next seven days.</p>
+ <label><span data-t="do">I’ll do this next</span><select id="next" name="next" required></select></label>
+ <div class="buttons"><button type="submit" class="primary" data-t="save">Save my next step</button><button type="button" id="reset" data-t="reset">Clear workshop</button></div>
+ <p id="status" role="status"></p>
+ <p class="small" data-t="privacy">No login needed. Only your choices are saved in this browser. They are not sent to an AI or attached to an account.</p>
+</section>
+</form>
+<section class="panel" id="summary" aria-labelledby="brief-title" hidden>
+ <h2 id="brief-title" tabindex="-1" data-t="brief">Talk it through with someone you trust</h2>
+ <p data-t="briefHint">Use this note with a parent, teacher or counsellor. Nothing is sent automatically.</p>
+ <pre id="note"></pre>
+ <button type="button" id="download" data-t="download">Download my discussion note</button>
+</section>
+<section class="panel extra">
+ <h2 data-t="human">Need a human perspective?</h2>
+ <p data-t="humanHint">Ask a teacher or school counsellor to review your shortlist. For official public career resources, start with National Career Service.</p>
+ <a href="https://www.ncs.gov.in/" rel="noopener noreferrer">National Career Service ↗</a>
+</section>
+</main>
+<footer><a href="./" data-t="back">Back to Career Saathi</a></footer>
+</body>
+</html>

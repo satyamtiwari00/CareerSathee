@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <title>अकाउंट | Career Saathi</title>
+  <link rel="stylesheet" href="./account.css">
+  <script defer src="./account.js"></script>
+</head>
+<body>
+<main class="account">
+  <a class="home" href="./index.html">← Career Saathi</a>
+  <h1>अकाउंट</h1>
+  <p>करियर आज़माने, तुलना करने या अपने नोट्स रखने के लिए अकाउंट ज़रूरी नहीं है।</p>
+  <p class="quiet">इस पायलट में Google साइन-इन सिर्फ़ 18 साल या उससे बड़े लोगों के लिए है। अगर आप अभिभावक हैं, तो अपना अकाउंट इस्तेमाल करें, बच्चे का नहीं।</p>
+  <p role="status" id="account-status">साइन-इन की उपलब्धता देख रहे हैं…</p>
+  <div id="account-start" hidden>
+    <label class="attest"><input id="account-adult" type="checkbox"><span>मैं 18 साल या उससे बड़ा/बड़ी हूँ और अपना Google अकाउंट इस्तेमाल कर रहा/रही हूँ।</span></label>
+    <button id="account-continue" type="button" disabled>Google साइन-इन खोलें</button>
+  </div>
+  <div id="account-google"></div>
+  <button id="account-logout" type="button" hidden>साइन आउट करें</button>
+  <p class="quiet">Google से मिला अकाउंट पहचानकर्ता सिर्फ़ साइन-इन की जाँच में इस्तेमाल होता है। ईमेल, नाम और फोटो सेव नहीं किए जाते। इस डिवाइस के करियर नोट्स और अभ्यास अपने-आप Google या हमारे सर्वर पर नहीं जाते।</p>
+  <a class="guest" href="./index.html">बिना अकाउंट करियर आज़माएँ →</a>
+  <noscript><p>अकाउंट खोलने के लिए JavaScript चाहिए। करियर सूची बिना अकाउंट देख सकते हैं।</p></noscript>
+</main>
+</body>
+</html>
