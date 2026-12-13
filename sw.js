@@ -1,6 +1,6 @@
 /* Change this name to make every phone throw away its saved copy and download the app again. */
 const CACHE_PREFIX = 'career-saathi-';
-const CACHE = CACHE_PREFIX + 'admissions-checklist-v12';
+const CACHE = CACHE_PREFIX + 'google-signin-v13';
 
 const FILES = [
   './',

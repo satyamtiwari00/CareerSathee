@@ -33,7 +33,7 @@
     scriptPromise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const unavailable = () => { clearTimeout(timeout); script.remove(); scriptPromise = undefined; reject(new Error('GOOGLE_UNAVAILABLE')); };
-      const timeout = setTimeout(unavailable, 12000);
+      const timeout = setTimeout(unavailable, 30000);
       script.src = 'https://accounts.google.com/gsi/client';
       script.async = true;
       script.referrerPolicy = 'strict-origin-when-cross-origin';
