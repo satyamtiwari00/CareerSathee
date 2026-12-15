@@ -29,3 +29,9 @@
   #mentor-view #mentor[open]{height:66dvh}
   .ws-content main,.ws-footer{width:calc(100% - 1.5rem)}
 }
+
+/* Match the public site's restrained paper and graphite palette. */
+:root{--ws-surface:#faf9f6;--ws-side:#f1efe9;--ws-line:#dedcd4;--ws-hover:#e8e5dc;--ws-ink:#222322;--ws-dim:#555650;--ws-accent:#323c35}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ws-surface:#1e201e;--ws-side:#272925;--ws-line:#41443b;--ws-hover:#34362e;--ws-ink:#f2f0e8;--ws-dim:#c1c0b6;--ws-accent:#d0d3c7}}
+.ws-overview h1{font-family:Georgia,serif;font-weight:500;line-height:1.08;max-width:15ch}
+.ws-kicker{letter-spacing:.035em}
