@@ -5,7 +5,7 @@ const out = join(__dirname, 'public-dist');
 rmSync(out, {recursive:true,force:true});
 mkdirSync(out);
 const files = [
-  'index.html','landing.css','account.html','account.css','account.js','workspace.js','workspace.css',
+  'index.html','landing.css','careers.html','public-site.css','public-careers.js','account.html','account.css','account.js','workspace.js','workspace.css',
   'mentor.js','mentor.css','roadmap.js','career-trials.js','career-trials.css','guidance.js','guidance.css','guidance-core.js',
   'sw.js','manifest.webmanifest','fonts','icons','brand'
 ];
@@ -43,3 +43,34 @@ writeFileSync(join(out, 'sitemap.xml'), [
   ''
 ].join('\n'));
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n');
+
+
+// Render only the English public reference fields; do not copy workspace HTML,
+// practice submissions, auth code, or any student data into the directory.
+const workspace = readFileSync(join(__dirname, 'private', 'workspace.html'), 'utf8');
+const source = workspace.match(/\bconst DATA=(\[[^\r\n]+\]);/);
+if (!source) throw new Error('Missing career catalog data');
+const fields = {
+  eng:'Engineering', govt:'Government services', it:'IT and technology', mgmt:'Management',
+  ops:'Operations, logistics and hospitality', law:'Public policy, law and security',
+  research:'Research and development', trades:'Skilled trades and services'
+};
+const aliases = {c029:'marine engineering ship machinery',c077:'nautical science nautical engineering navigation deck officer',c082:'AI engineer AI engineering machine learning'};
+const careers = JSON.parse(source[1]).sort((a,b)=>a.n.en.localeCompare(b.n.en,'en'));
+if (!careers.length || new Set(careers.map(role=>role.id)).size !== careers.length ||
+    careers.some(role=>!fields[role.s] || !role.n?.en || !role.w?.en)) {
+  throw new Error('Invalid career catalog data');
+}
+const fieldOptions = Object.entries(fields)
+  .sort((a,b)=>a[1].localeCompare(b[1],'en'))
+  .map(([key, title])=>'<option value="'+key+'">'+escapeXml(title)+'</option>').join('');
+const rows = careers.map(role=>
+  '<details class="career-entry" data-field="'+role.s+'" data-aliases="'+escapeXml(aliases[role.id] || '')+'">'+
+  '<summary><span><strong>'+escapeXml(role.n.en)+'</strong><small>'+escapeXml(fields[role.s])+'</small></span><span aria-hidden="true">+</span></summary>'+
+  '<p>'+escapeXml(role.w.en)+'</p></details>'
+).join('\n');
+const directory = join(out, 'careers.html');
+writeFileSync(directory, readFileSync(directory,'utf8')
+  .replace('<!-- CAREER_FIELDS -->',()=>fieldOptions)
+  .replace('<!-- CAREER_COUNT -->',()=>String(careers.length))
+  .replace('<!-- CAREER_ROWS -->',()=>rows));

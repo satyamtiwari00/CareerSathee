@@ -32,7 +32,7 @@ const TYPES = {
   '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml'
 };
 // Only these are served as static files. Server code, .env and tests are never reachable over HTTP.
-const STATIC_OK = new Set(['index.html', 'mentor.js', 'mentor.css', 'sw.js', 'manifest.webmanifest', 'roadmap.js', 'career-trials.js', 'career-trials.css', 'guidance-core.js', 'guidance.js', 'guidance.css', 'account.html', 'account.css', 'account.js', 'landing.css', 'workspace.js', 'workspace.css']);
+const STATIC_OK = new Set(['index.html', 'mentor.js', 'mentor.css', 'sw.js', 'manifest.webmanifest', 'roadmap.js', 'career-trials.js', 'career-trials.css', 'guidance-core.js', 'guidance.js', 'guidance.css', 'account.html', 'account.css', 'account.js', 'landing.css', 'public-site.css', 'public-careers.js', 'workspace.js', 'workspace.css']);
 
 function createServer(env) {
   if (env) Object.assign(process.env, env);
@@ -66,6 +66,15 @@ function createServer(env) {
     if (pathname === '/api/chat') return chat(req, res).catch(() => { try { res.statusCode = 500; res.end(); } catch (e) {} });
     if (pathname === '/api/health') return health(req, res);
 
+    // The public career directory is static output, identical to the Vercel build.
+    if (pathname === '/careers.html') {
+      return fs.readFile(path.join(ROOT, 'public-dist', 'careers.html'), (err, data) => {
+        if (err) { res.statusCode = 503; return res.end('Run node build-public.js to generate the career directory.'); }
+        res.setHeader('Content-Type', TYPES['.html']);
+        res.setHeader('Cache-Control', 'no-cache');
+        return res.end(data);
+      });
+    }
     if (pathname === '/') pathname = '/index.html';
     const rel = pathname.replace(/^\/+/, '');
     const ok = STATIC_OK.has(rel) || /^(fonts|icons|brand)\/[A-Za-z0-9._-]+$/.test(rel);

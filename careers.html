@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore Career Options in India · Career Saathi</title>
+<meta name="description" content="Search career options in India and see what different jobs involve. Browse Career Saathi’s directory for free, without signing in.">
+<link rel="canonical" href="https://careersathee.vercel.app/careers.html">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/public-site.css">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<script src="/public-careers.js" defer></script>
+</head>
+<body class="public-site">
+<header class="top"><a class="brand" href="/"><img src="/brand/mark.webp" width="34" height="34" alt="">Career Saathi</a><nav aria-label="Main"><a class="top-link" href="/careers.html" aria-current="page">Explore careers</a><a class="sign" href="/account.html">Sign in</a></nav></header>
+<main class="directory">
+  <section aria-labelledby="directory-title">
+    <p class="public-kicker">The career directory</p>
+    <h1 id="directory-title">Find work worth exploring.</h1>
+    <p class="public-lead">Search by job or field. See what the work involves before deciding what to study.</p>
+    <form id="career-search" class="search-controls" role="search" aria-label="Find a career" hidden>
+      <label>Search careers<input id="career-query" type="search" placeholder="Try “marine engineer” or “design”" autocomplete="off"></label>
+      <label>Field<select id="career-field"><option value="">All fields</option><!-- CAREER_FIELDS --></select></label>
+    </form>
+    <p class="directory-status" id="career-results" role="status"><!-- CAREER_COUNT --> career options</p>
+    <p id="career-empty" hidden>No matching careers. Try a shorter search or choose a different field.</p>
+    <div class="career-list" id="career-list"><!-- CAREER_ROWS --></div>
+  </section>
+</main>
+<footer><span>Career Saathi</span><span>Career references include NCERT and UNICEF India’s Career Cards.</span></footer>
+</body>
+</html>
