@@ -3,7 +3,6 @@
   const sidebar = document.getElementById('workspace-nav');
   if (!sidebar) return;
   const shell = sidebar.closest('.ws-layout');
-  const content = shell.querySelector('.ws-content');
   const menu = document.getElementById('ws-menu');
   const top = menu.closest('header');
   const nav = [...sidebar.querySelectorAll('[data-view]')];
@@ -38,9 +37,16 @@
   sidebar.prepend(close);
   const toggle=button('ws-desktop-toggle ws-icon','Collapse sidebar','panel');
   toggle.setAttribute('aria-controls',sidebar.id); top.prepend(toggle);
-  const shade=document.createElement('div');
-  shade.className='ws-backdrop'; shade.hidden=true; shade.setAttribute('aria-hidden','true');
-  shell.append(shade);
+  // Reuse the same navigation on desktop and in a true mobile top layer.
+  const drawerDialog = document.createElement('dialog');
+  drawerDialog.id = 'ws-drawer';
+  drawerDialog.className = 'ws-drawer';
+  drawerDialog.setAttribute('aria-label', 'Workspace navigation');
+  document.body.append(drawerDialog);
+  const navHome = document.createComment('Desktop workspace navigation');
+  sidebar.before(navHome);
+  menu.setAttribute('aria-controls', drawerDialog.id);
+  menu.setAttribute('aria-haspopup', 'dialog');
   let current='', opened=false, collapsed=false;
   try { collapsed=localStorage.getItem('cs.ui.sidebar')==='compact'; } catch {}
   function setCompact() {
@@ -56,16 +62,18 @@
   };
   setCompact();
   function drawer(open, returnFocus=false) {
-    opened=open&&narrow.matches;
-    menu.setAttribute('aria-expanded',String(opened));
-    sidebar.classList.toggle('is-open',opened);
-    shade.hidden=!opened; content.inert=opened;
-    document.body.classList.toggle('ws-drawer-open',opened);
+    open = open && narrow.matches;
+    if (open === opened) return;
+    opened = open;
+    menu.setAttribute('aria-expanded', String(opened));
+    document.documentElement.classList.toggle('ws-drawer-open', opened);
     if (opened) {
-      sidebar.setAttribute('role','dialog'); sidebar.setAttribute('aria-modal','true');
+      drawerDialog.append(sidebar);
+      drawerDialog.showModal();
       close.focus();
     } else {
-      sidebar.removeAttribute('role'); sidebar.removeAttribute('aria-modal');
+      drawerDialog.close();
+      navHome.after(sidebar);
       if (returnFocus && narrow.matches) menu.focus();
     }
   }
@@ -87,25 +95,29 @@
     if (id === 'mentor-view' && openMentor && !mentor.open) window.CSMentor?.open();
   }
   window.CSWorkspace = { show(id, openMentor = true) {
-    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    if (location.hash !== '#' + id) {
+      const url = new URL(location.href);
+      url.hash = id;
+      history.pushState(null, '', url);
+    }
     apply(id, openMentor);
   } };
   function route() { apply(location.hash.slice(1), true); }
   addEventListener('hashchange', route);
+  addEventListener('popstate', route);
   addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
   narrow.addEventListener('change',()=>drawer(false));
   menu.onclick=()=>drawer(!opened);
   close.onclick=()=>drawer(false,true);
-  shade.onclick=()=>drawer(false,true);
-  document.addEventListener('keydown', event => {
-    if (!opened) return;
-    if(event.key==='Escape'){event.preventDefault();drawer(false,true);}
-    if(event.key==='Tab'){
-      const targets=[...sidebar.querySelectorAll('a[href],button:not([disabled])')];
-      const first=targets[0],last=targets.at(-1);
-      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
-      if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
-    }
+  drawerDialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    drawer(false, true);
+  });
+  let startedOutside = false;
+  drawerDialog.addEventListener('pointerdown', event => { startedOutside = event.target === drawerDialog; });
+  drawerDialog.addEventListener('click', event => {
+    if (startedOutside && event.target === drawerDialog) drawer(false, true);
+    startedOutside = false;
   });
   document.addEventListener('click', event => {
     const a = event.target.closest('a[href^="#"]:not([data-trial-career])');
