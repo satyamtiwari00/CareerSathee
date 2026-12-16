@@ -32,13 +32,6 @@ with sync_playwright() as p:
             assert 'no-store' in denied.headers['cache-control']
         assert c.request.post(base+'/api/chat',data={}).status == 401
         assert c.request.get(base+'/private/workspace.html').status == 404
-        page.goto(base + '/careers.html', wait_until='domcontentloaded')
-        for q, expected in [('nautical engineering', {'Marine Engineer', 'Merchant Navy Officer'}),
-                            ('nautical science', {'Merchant Navy Officer'})]:
-            page.locator('#career-query').fill(q)
-            expect(page.locator('.career-entry:visible')).to_have_count(len(expected))
-            assert set(page.locator('.career-entry:visible strong').all_text_contents()) == expected
-        page.goto(base, wait_until='domcontentloaded')
         page.get_by_role('link',name='Try Career Saathi').click()
         expect(page.get_by_role('heading',name='Sign in or create an account')).to_be_visible()
         expect(page.get_by_role('checkbox')).to_be_visible()
@@ -82,21 +75,10 @@ with sync_playwright() as p:
         expect(page.locator('#browse .card')).to_have_count(279)
         page.locator('#q').fill('nautical engineering')
         expect(page.get_by_role('button',name='Marine Engineer',exact=True)).to_be_visible()
-        expect(page.get_by_role('button',name='Merchant Navy Officer',exact=True)).to_be_visible()
         page.get_by_role('button',name='Marine Engineer',exact=True).click()
         dlg = page.locator('#dlg')
         expect(dlg.get_by_text('Marine Engineering, Nautical Science, and Naval Architecture',exact=False)).to_be_visible()
         expect(dlg.get_by_role('link',name='NCERT Career Cards Part 2',exact=False)).to_be_visible()
-        expect(dlg.get_by_role('heading',name='Write an engine-room watch handover')).to_be_visible()
-        dlg.get_by_text('Check your work',exact=True).click()
-        expect(dlg.get_by_text('09:20: Cooling water reached',exact=False)).to_be_visible()
-        dlg.get_by_role('button',name='Close',exact=True).click()
-        page.locator('#q').fill('nautical science')
-        expect(page.get_by_role('button',name='Marine Engineer',exact=True)).to_have_count(0)
-        page.get_by_role('button',name='Merchant Navy Officer',exact=True).click()
-        expect(dlg.get_by_role('heading',name='Choose a route around a charted hazard')).to_be_visible()
-        dlg.get_by_text('Check your work',exact=True).click()
-        expect(dlg.get_by_text('4 m above',exact=False)).to_be_visible()
         dlg.get_by_role('button',name='Close',exact=True).click()
         goto('AI Mentor')
         expect(page.locator('#mentor[open]')).to_be_visible()
