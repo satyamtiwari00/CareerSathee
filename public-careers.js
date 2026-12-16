@@ -26,5 +26,10 @@
   form.addEventListener('submit', event => { event.preventDefault(); render(); });
   query.addEventListener('input', render);
   field.addEventListener('change', render);
+  const initialQuery = new URLSearchParams(window.location.search).get('q');
+  if (initialQuery) {
+    query.value = initialQuery.slice(0, 120);
+    render();
+  }
   form.hidden = false;
 })();
