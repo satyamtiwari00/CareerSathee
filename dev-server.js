@@ -32,7 +32,7 @@ const TYPES = {
   '.webp': 'image/webp', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml'
 };
 // Only these are served as static files. Server code, .env and tests are never reachable over HTTP.
-const STATIC_OK = new Set(['index.html', 'mentor.js', 'mentor.css', 'sw.js', 'manifest.webmanifest', 'roadmap.js', 'career-trials.js', 'career-trials.css', 'guidance-core.js', 'guidance.js', 'guidance.css', 'account.html', 'account.css', 'account.js', 'landing.css', 'public-site.css', 'public-careers.js', 'workspace.js', 'workspace.css']);
+const STATIC_OK = new Set(['index.html', 'graphic-design-task.html', 'graphic-design-task.css', 'graphic-design-task.js', 'mentor.js', 'mentor.css', 'sw.js', 'manifest.webmanifest', 'roadmap.js', 'career-trials.js', 'career-trials.css', 'guidance-core.js', 'guidance.js', 'guidance.css', 'account.html', 'account.css', 'account.js', 'landing.css', 'public-site.css', 'public-careers.js', 'workspace.js', 'workspace.css']);
 
 function createServer(env) {
   if (env) Object.assign(process.env, env);

@@ -5,7 +5,7 @@ const out = join(__dirname, 'public-dist');
 rmSync(out, {recursive:true,force:true});
 mkdirSync(out);
 const files = [
-  'index.html','landing.css','careers.html','public-site.css','public-careers.js','account.html','account.css','account.js','workspace.js','workspace.css',
+  'index.html','graphic-design-task.html','graphic-design-task.css','graphic-design-task.js','landing.css','careers.html','public-site.css','public-careers.js','account.html','account.css','account.js','workspace.js','workspace.css',
   'mentor.js','mentor.css','roadmap.js','career-trials.js','career-trials.css','guidance.js','guidance.css','guidance-core.js',
   'sw.js','manifest.webmanifest','fonts','icons','brand'
 ];
@@ -87,7 +87,8 @@ const fieldOptions = Object.entries(fields)
 const rows = careers.map(role=>
   '<details class="career-entry" data-field="'+role.s+'" data-aliases="'+escapeXml(aliases[role.id] || '')+'">'+
   '<summary><span><strong>'+escapeXml(role.n.en)+'</strong><small>'+escapeXml(fields[role.s])+'</small></span><span aria-hidden="true">+</span></summary>'+
-  '<p>'+escapeXml(role.w.en)+'</p></details>'
+  '<p>'+escapeXml(role.w.en)+'</p>'+
+  (role.id === 'c024' ? '<p><a href="/graphic-design-task.html">Try a graphic design task</a></p>' : '')+'</details>'
 ).join('\n');
 const directory = join(out, 'careers.html');
 writeFileSync(directory, readFileSync(directory,'utf8')
