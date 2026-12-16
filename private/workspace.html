@@ -390,6 +390,7 @@ let R=store.get('cs.ratings',{});     // id -> enjoyed | okay | boring | hard
 let P=store.get('cs.progress',{});    // id -> completed step indexes
 const S={q:'',sec:'',tag:'',time:'',tab:'all',hide:false};
 let heroId=null, openId=null;
+let comparedIds=[]; // Current view only; existing saved careers are never changed by comparison.
 
 const $=s=>document.querySelector(s);
 const byId=Object.fromEntries(DATA.map(c=>[c.id,c]));
@@ -468,6 +469,53 @@ function cardHTML(c){
       <div class="meta" style="margin:0"><span class="pill">${esc(L(TIME_L[c.t.time]))}</span><span class="pill">${esc(L(COST_L[c.t.cost]))}</span></div></div>
     <div class="card-status">${R[c.id]?`${esc(T('explored'))}: ${esc(T(R[c.id]))}`:esc(T('notRated'))}</div><div class="c-act">${verdictBtns(c.id)}</div></article>`;
 }
+const ncertComparisonSource='https://www.ncert.nic.in/pdf/CareerGuide/Career_Ke_Samuchit_Career_Cards_Bhag2.pdf';
+const comparisonRoutes={
+  c029:{route:'B.Tech. in Marine Engineering (Indian Maritime University example)',subjects:'Class 12 Physics, Chemistry and Mathematics; check English, medical and other criteria.',time:'4 years of study for this programme.',fees:'Check the latest IMU fee schedule and ask about medical exams, equipment and travel.',source:'https://www.imu.edu.in/imunew/course-programs?course=2',provider:'IMU programme and fee schedule',step:'Read the programme’s medical requirements and ask a teacher about the entry subjects before spending money.'},
+  c077:{route:'B.Sc. in Nautical Science (Indian Maritime University example)',subjects:'Class 12 Physics, Chemistry and Mathematics; check English, medical and other criteria.',time:'3 years of study for this programme.',fees:'Check the latest IMU fee schedule and ask about medical exams, equipment and travel.',source:'https://www.imu.edu.in/imunew/course-programs?course=8',provider:'IMU programme and fee schedule',step:'Check the deck-officer programme’s eyesight standards and ask what sea service is required after the degree.'},
+  c024:{route:'Bachelor of Design (National Institute of Design example; not the only route)',subjects:'Class 12 in any stream for this NID example; confirm current admission rules.',time:'4 years for the B.Des. programme.',fees:'Check the handbook for your campus and intake; also budget for materials and accommodation.',source:'https://admissions.nid.edu/',provider:'NID admissions handbook',step:'Make one poster and ask someone to find the event, date and venue in five seconds.'}
+};
+function comparisonCard(c){
+  const route=Object.hasOwn(comparisonRoutes,c.id)?comparisonRoutes[c.id]:null;
+  const roleInfo=[
+    ['What the work involves',c.w.en],
+    ['Example route',route?.route || 'Not yet verified here. Start with the NCERT career card and check a current official course or hiring notice.'],
+    ['Entry subjects',route?.subjects || 'Not yet verified here. Check the subjects for the specific programme or role.'],
+    ['Time',route?.time || 'Not yet verified here. Check the course length and any additional training or certification.'],
+    ['Cost',route?.fees || 'No verified figure here. Check tuition, exams, equipment and travel in the current official notice.'],
+    ['One next step',route?.step || 'Open one official course or hiring notice and write down its entry requirements, duration and total cost.']
+  ];
+  return `<article class="cs-shortlist-card"><h4>${esc(c.n.en)}</h4>
+    <dl>${roleInfo.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
+    <p><a href="${ncertComparisonSource}" target="_blank" rel="noopener noreferrer">NCERT Career Cards, printed p. ${esc(c.p)}</a></p>
+    ${route?`<p><a href="${route.source}" target="_blank" rel="noopener noreferrer">${esc(route.provider)}</a></p>`:''}</article>`;
+}
+function renderComparison(){
+  const panel=$('#cs-shortlist');
+  if(!panel)return;
+  const ids=comparedIds;
+  panel.querySelectorAll('select').forEach((select,i)=>{
+    for(const option of select.options)option.disabled=!!option.value&&option.value===ids[1-i];
+  });
+  const ready=ids.filter(Boolean).length===2;
+  panel.querySelector('[role="status"]').textContent=ready?'Comparison updated for '+byId[ids[0]].n.en+' and '+byId[ids[1]].n.en+'.':'Choose two saved careers to compare.';
+  panel.querySelector('.cs-shortlist-results').innerHTML=ready?ids.map(id=>comparisonCard(byId[id])).join(''):'';
+}
+function shortlistHTML(){
+  const saved=DATA.filter(c=>V[c.id]==='y').sort((a,b)=>a.n.en.localeCompare(b.n.en,'en'));
+  if(saved.length<2){
+    comparedIds=[];
+    return '<section id="cs-shortlist" class="cs-shortlist" lang="en"><h3>Compare saved careers</h3><p>Save at least two careers to compare them here. Rated tasks alone do not add careers to this comparison.</p></section>';
+  }
+  if(comparedIds.length===0) comparedIds=saved.slice(0,2).map(c=>c.id);
+  comparedIds=comparedIds.map(id=>saved.some(c=>c.id===id)?id:'');
+  return `<section id="cs-shortlist" class="cs-shortlist" lang="en" aria-labelledby="cs-shortlist-title">
+    <h3 id="cs-shortlist-title">Compare saved careers</h3>
+    <p>Use these examples to explore, not to decide eligibility. Check the official information for your intake before choosing subjects, applying or paying.</p>
+    <div class="cs-shortlist-picks">${[0,1].map(i=>`<label>Career ${i+1}<select data-compare-slot="${i}">
+      <option value="">Choose a saved career</option>${saved.map(c=>`<option value="${esc(c.id)}"${comparedIds[i]===c.id?' selected':''}>${esc(c.n.en)} (NCERT p. ${esc(c.p)})</option>`).join('')}</select></label>`).join('')}</div>
+    <p role="status"></p><div class="cs-shortlist-results"></div></section>`;
+}
 function renderList(){
   const rows=DATA.filter(matches);
   $('#count').textContent=T('showing')(rows.length,DATA.length);
@@ -479,12 +527,23 @@ function renderList(){
   }
   if(S.tab==='mine'){
     const saved=DATA.filter(c=>V[c.id]==='y').length, tried=DATA.filter(c=>R[c.id]).length;
-    html=`<div class="journey-summary"><p>${esc(T('listIntro'))}</p><div><span><b>${saved}</b> ${esc(T('savedCount'))}</span><span><b>${tried}</b> ${esc(T('triedCount'))}</span></div></div>`+html;
+    html=`<div class="journey-summary"><p>${esc(T('listIntro'))}</p><div><span><b>${saved}</b> ${esc(T('savedCount'))}</span><span><b>${tried}</b> ${esc(T('triedCount'))}</span></div></div>`+shortlistHTML()+html;
   }
   if(S.tab==='mine'&&rows.length){
     html+=`<div class="cta" style="margin-top:24px"><button class="btn sm" id="copyL" type="button">${esc(T('copy'))}</button></div><textarea class="fb" id="fb" readonly hidden></textarea>`;
   }
   $('#list').innerHTML=html;
+  const compare=$('#cs-shortlist');
+  if(compare?.querySelector('select')){
+    compare.addEventListener('change',e=>{
+      const slot=e.target.dataset.compareSlot;
+      const id=e.target.value;
+      if((slot!=='0'&&slot!=='1')||(id&&(V[id]!=='y'||id===comparedIds[1-Number(slot)])))return;
+      comparedIds[slot]=id;
+      renderComparison();
+    });
+    renderComparison();
+  }
   const clr=$('#clr'); if(clr)clr.onclick=()=>{S.q=S.sec=S.tag=S.time='';$('#q').value='';syncControls();renderList()};
   const cp=$('#copyL'); if(cp)cp.onclick=copyList;
   $('#mineN').textContent=DATA.filter(c=>V[c.id]==='y'||R[c.id]).length;
