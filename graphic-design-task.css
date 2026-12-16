@@ -11,3 +11,5 @@
 .design-task :focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .design-task #feedback:empty{margin:0}
 .preview-caption + a{margin-top:.85rem}
+.design-task .task-actions{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;margin:.75rem 0}
+.design-task a.public-button{min-height:44px}

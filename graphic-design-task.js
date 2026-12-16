@@ -17,7 +17,12 @@ button.addEventListener('click', () => {
 document.querySelector('fieldset').addEventListener('change', () => {
   feedback.textContent = '';
 });
-window.addEventListener('pageshow', () => {
+function resetChecks() {
   for (const control of document.querySelectorAll('fieldset input')) control.checked = false;
   feedback.textContent = '';
+}
+window.addEventListener('pageshow', resetChecks);
+document.querySelector('#revise-draft').addEventListener('click', () => {
+  resetChecks();
+  document.querySelector('#brief').focus({preventScroll:true});
 });
