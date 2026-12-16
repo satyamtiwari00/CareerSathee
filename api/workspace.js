@@ -9,6 +9,7 @@ const paths = {
 module.exports = function workspace(req, res, selected) {
   res.setHeader('Cache-Control', 'private, no-store, max-age=0');
   res.setHeader('Vary', 'Cookie');
+  res.setHeader('X-Robots-Tag', 'noindex');
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.setHeader('Allow', 'GET, HEAD');
     res.statusCode = 405;

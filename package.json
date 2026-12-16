@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node dev-server.js",
-    "test": "node --test backend.test.js guidance.test.js tests/account.test.js"
+    "test": "node --test backend.test.js guidance.test.js tests/account.test.js",
+    "test:seo": "node --test tests/seo.test.js"
   },
   "dependencies": {
     "google-auth-library": "10.6.2"
