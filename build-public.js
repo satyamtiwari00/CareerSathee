@@ -75,7 +75,7 @@ const fields = {
   ops:'Operations, logistics and hospitality', law:'Public policy, law and security',
   research:'Research and development', trades:'Skilled trades and services'
 };
-const aliases = {c029:'marine engineering ship machinery',c077:'nautical science nautical engineering navigation deck officer',c082:'AI engineer AI engineering machine learning'};
+const aliases = {c029:'marine engineering nautical engineering ship machinery',c077:'nautical science nautical engineering navigation deck officer',c082:'AI engineer AI engineering machine learning'};
 const careers = JSON.parse(source[1]).sort((a,b)=>a.n.en.localeCompare(b.n.en,'en'));
 if (!careers.length || new Set(careers.map(role=>role.id)).size !== careers.length ||
     careers.some(role=>!fields[role.s] || !role.n?.en || !role.w?.en)) {
