@@ -20,6 +20,12 @@ const escapeXml = value => value.replace(/[&<>"']/g, ch => ({
 })[ch]);
 
 const urls = new Set();
+const titles = new Set();
+const descriptions = new Set();
+const attribute = (tag, name) => {
+  const match = tag.match(new RegExp('\\s' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))', 'i'));
+  return (match?.[1] ?? match?.[2] ?? match?.[3] ?? '').trim();
+};
 for (const file of files) {
   if (!file.endsWith('.html')) continue;
   const segments = file.slice(0, -5).split('/');
@@ -32,7 +38,21 @@ for (const file of files) {
     /\scontent\s*=\s*(?:"[^"]*\b(?:noindex|none)\b[^"]*"|'[^']*\b(?:noindex|none)\b[^']*'|(?:noindex|none)(?=\s|\/?>))/i.test(tag)
   )) continue;
   const path = file.split('/').map(encodeURIComponent).join('/').replace(/(^|\/)index\.html$/, '$1');
-  urls.add(new URL('/' + path, origin).href);
+  const url = new URL('/' + path, origin).href;
+  const title = head.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i)?.[1].trim();
+  const description = attribute(metaTags.find(tag => attribute(tag, 'name').toLowerCase() === 'description') || '', 'content');
+  const canonical = (head.match(/<link\b[^>]*>/gi) || [])
+    .filter(tag => attribute(tag, 'rel').toLowerCase().split(/\s+/).includes('canonical'));
+  if (canonical.length !== 1 || attribute(canonical[0], 'href') !== url) {
+    throw new Error(file + ': expected one canonical link to ' + url);
+  }
+  const uniqueKey = value => value?.replace(/\s+/g, ' ').toLowerCase();
+  if (!title || titles.has(uniqueKey(title)) || !description || descriptions.has(uniqueKey(description))) {
+    throw new Error(file + ': expected a unique title and description');
+  }
+  titles.add(uniqueKey(title));
+  descriptions.add(uniqueKey(description));
+  urls.add(url);
 }
 
 writeFileSync(join(out, 'sitemap.xml'), [
